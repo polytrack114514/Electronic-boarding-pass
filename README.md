@@ -1,1 +1,64 @@
-# Electronic-boarding-pass
+# Electronic-boarding-pass · 电子登机牌
+
+一个纯前端的趣味网页项目：输入你的名字，1:1 复刻 NASA 官方模板，生成专属的 Dragonfly（蜻蜓号）飞往土卫六的登机牌，并可下载为 PNG。
+
+> 本项目为同人致敬作品，与 NASA / JPL 无关联。表单只在浏览器本地生成登机牌，不会向任何服务器发送姓名或邮箱。
+
+## 在线访问
+
+- 项目主页：`https://polytrack114514.github.io/Electronic-boarding-pass/`
+- 登机牌页：`https://polytrack114514.github.io/Electronic-boarding-pass/send-your-name-with-dragonfly/`
+
+## 项目结构
+
+```
+.
+├── index.html                          # 项目主页（深色卡片式导航）
+├── send-your-name-with-dragonfly/
+│   └── index.html                      # 登机牌生成页（核心功能）
+├── assets/
+│   ├── pass-template.jpg               # 官方空白登机牌模板（绘制底图）
+│   ├── hero-source.webp                # Hero 区背景
+│   ├── titan-scene.jpg                 # 土卫六场景图
+│   ├── section2.jpg / section3.jpg / section4.jpg   # 内容分区配图
+│   ├── nasa-logo.svg                   # 顶部 NASA 标识
+│   └── ...
+└── README.md
+```
+
+## 功能特性
+
+- **姓名表单**：名字 / 姓氏 / 邮箱必填校验，邮箱格式实时检查，提交按钮随校验状态高亮
+- **登机牌生成**：Canvas 在官方模板上按版式绘制姓名，字号自动从 70px 递减以适配长名字，换行与行高自适应
+- **高清导出**：画布设计尺寸 1200×500，按 2x 导出为 2400×1000 PNG，文件名含姓名
+- **投稿计数动画**：横幅数字带缓动动画滚动到目标值
+- **URL 预填**：`?name=名字` 自动填充表单并直接生成登机牌
+- **响应式**：900px 以下 Hero 区与图文分区改为纵向堆叠
+
+## 本地运行
+
+无需构建工具，直接用浏览器打开即可：
+
+```bash
+# 方式一：直接打开
+open index.html
+
+# 方式二：起一个本地静态服务器（推荐，避免部分浏览器的本地文件限制）
+python3 -m http.server 8000
+# 访问 http://localhost:8000/
+```
+
+## 部署
+
+仓库已按 GitHub Pages 配置：推送到默认分支后，进入仓库 **Settings → Pages**，Source 选择 `Deploy from a branch`、分支选 `main` / `(root)` 即可发布。
+
+## 技术说明
+
+- 无框架、无构建步骤，HTML + CSS + 原生 JavaScript 单文件实现
+- 字体通过 Google Fonts 加载（Inter / JetBrains Mono），并用 `document.fonts.load()` 确保字体就绪后再绘制文字
+- 模板图片未加载完成时会先绘制纯色兜底，避免空白画布
+- 下载使用 `canvas.toDataURL('image/png')` 生成临时 `<a>` 触发，不依赖任何后端
+
+## 许可与署名
+
+NASA、Dragonfly 标识及任务影像归美国国家航空航天局（NASA）所有，NASA 影像属公有领域。本页面不收集或上传任何个人信息。
