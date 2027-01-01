@@ -1,0 +1,615 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Send Your Name with Dragonfly · 寄名蜻蜓号（同人致敬）</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --blue: #1fabf8;
+    --blue-dark: #1b6de0;
+    --red-orange: #ce542b;
+    --gray-btn: #c9c7c5;
+    --border: #d5d5d5;
+    --text: #1a1a1a;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: "Inter", "Segoe UI", "Microsoft YaHei", sans-serif;
+    background: #ffffff;
+    color: var(--text);
+  }
+
+  /* 顶部黑色 NASA 栏 */
+  .topbar {
+    background: #000;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 18px 0;
+  }
+  .topbar img { height: 54px; display: block; }
+
+  /* 语言按钮条 */
+  .langbar {
+    max-width: 1280px;
+    margin: 0 auto;
+    padding: 10px 20px 0;
+    display: flex;
+    justify-content: flex-end;
+  }
+  .langbar a {
+    background: var(--blue-dark);
+    color: #fff;
+    font-size: 14px;
+    font-weight: 700;
+    padding: 7px 14px;
+    text-decoration: none;
+  }
+
+  /* 蓝色投稿横幅 */
+  .banner {
+    max-width: 1280px;
+    margin: 12px auto 0;
+    background: var(--blue);
+    color: #fff;
+    font-size: 17px;
+    font-weight: 700;
+    text-align: center;
+    padding: 14px 20px;
+    letter-spacing: .5px;
+  }
+
+  /* Hero：大图 + 表单 */
+  .hero {
+    max-width: 1280px;
+    margin: 22px auto 0;
+    position: relative;
+    background: #f6d2b0 url("../assets/hero-source.webp") no-repeat center right;
+    background-size: cover;
+    min-height: 470px;
+    display: flex;
+    align-items: center;
+    padding: 30px 40px;
+  }
+  .form-card {
+    background: #fff;
+    border: 1px solid #9a9a9a;
+    width: 380px;
+    max-width: 100%;
+    padding: 22px 24px 18px;
+    position: relative;
+    z-index: 2;
+    box-shadow: 0 2px 8px rgba(0,0,0,.18);
+  }
+  .form-card h2 {
+    font-size: 15px;
+    font-weight: 700;
+    line-height: 1.65;
+    margin-bottom: 18px;
+  }
+  .form-card label.field {
+    display: block;
+    font-size: 14px;
+    font-weight: 700;
+    margin: 14px 0 5px;
+  }
+  .form-card label.field .req { color: #c00; }
+  .form-card input[type=text],
+  .form-card input[type=email] {
+    width: 100%;
+    border: 1px solid var(--border);
+    padding: 8px 10px;
+    font-size: 14px;
+    font-family: inherit;
+    outline: none;
+  }
+  .form-card input[type=text]:focus,
+  .form-card input[type=email]:focus { border-color: var(--blue-dark); }
+  .form-card .err {
+    color: #c00;
+    font-size: 12px;
+    min-height: 16px;
+    margin-top: 3px;
+  }
+  .guest {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 18px;
+    font-size: 13.5px;
+    font-weight: 700;
+  }
+  .guest input { width: 16px; height: 16px; }
+  .submit-row { margin-top: 16px; }
+  .submit-row button {
+    background: var(--gray-btn);
+    color: #fff;
+    border: none;
+    font-size: 15px;
+    font-weight: 700;
+    padding: 9px 26px;
+    cursor: pointer;
+    font-family: inherit;
+  }
+  .submit-row button.ready { background: var(--blue-dark); }
+  .submit-row button:disabled { cursor: not-allowed; }
+  .form-note {
+    font-size: 10.5px;
+    color: #666;
+    line-height: 1.6;
+    margin-top: 14px;
+  }
+  .form-note b { color: var(--red-orange); }
+
+  /* Hero 右侧标题 */
+  .hero-title {
+    position: absolute;
+    right: 60px;
+    top: 64px;
+    text-align: center;
+    z-index: 1;
+  }
+  .hero-title .j2t {
+    color: var(--red-orange);
+    font-weight: 800;
+    font-size: 30px;
+    letter-spacing: 10px;
+    transform: skewX(-6deg);
+    display: block;
+  }
+  .hero-title .titan {
+    color: var(--red-orange);
+    font-weight: 800;
+    font-size: 118px;
+    line-height: .95;
+    letter-spacing: 4px;
+    transform: skewX(-6deg);
+    display: block;
+  }
+  .hero-logo {
+    position: absolute;
+    right: 56px;
+    bottom: 40px;
+    z-index: 1;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .hero-logo .word {
+    color: var(--red-orange);
+    font-weight: 800;
+    font-size: 34px;
+    letter-spacing: 6px;
+  }
+
+  /* 登机牌区 */
+  .pass-section {
+    max-width: 1280px;
+    margin: 0 auto;
+    padding: 40px 20px 10px;
+    text-align: center;
+  }
+  .pass-section h2 {
+    font-size: 24px;
+    font-weight: 700;
+    margin-bottom: 24px;
+  }
+  #passCanvas {
+    width: 100%;
+    height: auto;
+    display: none;
+    border: 1px solid #e2e2e2;
+    box-shadow: 0 3px 14px rgba(0,0,0,.15);
+  }
+  #passCanvas.show { display: block; }
+  .pass-actions {
+    display: none;
+    gap: 14px;
+    justify-content: center;
+    margin-top: 18px;
+    flex-wrap: wrap;
+  }
+  .pass-actions.show { display: flex; }
+  .pass-actions button, .pass-actions a {
+    font-family: inherit;
+    font-size: 15px;
+    font-weight: 700;
+    padding: 11px 26px;
+    cursor: pointer;
+    border: 1px solid var(--blue-dark);
+    text-decoration: none;
+    display: inline-block;
+  }
+  .pass-actions .dl { background: var(--blue-dark); color: #fff; }
+  .pass-actions .dl:hover { background: #155ac0; }
+  .pass-actions .official { background: #fff; color: var(--blue-dark); }
+  .pass-actions .official:hover { background: #eef5ff; }
+
+  /* 官方内容分区 */
+  .info-sec {
+    max-width: 1180px;
+    margin: 46px auto 0;
+    padding: 0 20px;
+  }
+  .info-sec .sec-h {
+    text-align: center;
+    font-size: 22px;
+    font-weight: 700;
+    margin-bottom: 26px;
+  }
+  .info-sec .cols {
+    display: flex;
+    gap: 40px;
+    align-items: center;
+  }
+  .info-sec .cols img {
+    width: 42%;
+    height: 250px;
+    object-fit: cover;
+    display: block;
+  }
+  .info-sec .txt { flex: 1; }
+  .info-sec .txt h4 {
+    text-align: center;
+    font-size: 17px;
+    font-weight: 700;
+    margin-bottom: 14px;
+  }
+  .info-sec .txt p {
+    font-size: 15px;
+    line-height: 1.9;
+    color: #333;
+    text-align: justify;
+  }
+  .info-sec .txt a { color: var(--blue-dark); word-break: break-all; }
+  .social { margin-top: 16px; }
+  .social a {
+    display: block;
+    color: var(--blue-dark);
+    font-size: 15px;
+    margin-top: 8px;
+  }
+
+  /* 官方入口 */
+  .cta {
+    max-width: 1280px;
+    margin: 46px auto 0;
+    padding: 26px 30px;
+    background: #f2f7fd;
+    border: 1px solid #cfe3f7;
+    display: flex;
+    align-items: center;
+    gap: 22px;
+    flex-wrap: wrap;
+  }
+  .cta .txt { flex: 1; min-width: 300px; }
+  .cta strong { font-size: 17px; display: block; margin-bottom: 6px; }
+  .cta p { font-size: 14px; color: #555; line-height: 1.7; }
+  .cta p b { color: var(--red-orange); }
+  .cta a {
+    background: var(--blue-dark);
+    color: #fff;
+    font-size: 15px;
+    font-weight: 700;
+    padding: 13px 28px;
+    text-decoration: none;
+    white-space: nowrap;
+  }
+  .cta a:hover { background: #155ac0; }
+
+  footer {
+    max-width: 1280px;
+    margin: 40px auto 0;
+    padding: 24px 20px 40px;
+    border-top: 1px solid #e5e5e5;
+    font-size: 12.5px;
+    color: #777;
+    line-height: 1.9;
+  }
+  footer b { color: #555; }
+
+  @media (max-width: 900px) {
+    .hero { flex-direction: column; align-items: stretch; padding: 24px 16px 300px; }
+    .form-card { width: 100%; }
+    .hero-title { top: auto; bottom: 210px; right: 20px; left: 20px; }
+    .hero-title .titan { font-size: 72px; }
+    .info-sec .cols { flex-direction: column; }
+    .info-sec .cols img { width: 100%; }
+  }
+</style>
+</head>
+<body>
+
+<!-- 顶部 NASA 黑条 -->
+<div class="topbar">
+  <img src="../assets/nasa-logo.svg" alt="NASA">
+</div>
+
+<div class="langbar">
+  <a href="https://my.nasa.gov/specialevents/s/send-your-name-with-dragonfly" target="_blank" rel="noopener">Español / 官方原页</a>
+</div>
+
+<!-- 蓝色投稿横幅 -->
+<div class="banner">已有 <span id="counter">0</span> 份投稿，且还在持续增长！请在2027年1月15日前发送您的名字！</div>
+
+<!-- Hero：JOURNEY TO TITAN + 表单 -->
+<section class="hero">
+  <form class="form-card" id="nameForm" novalidate>
+    <h2>飞向另一个世界！提交你的名字和邮箱申请登机牌，并登上“蜻蜓”号乘客名单！</h2>
+
+    <label class="field"><span class="req">*</span>名字</label>
+    <input type="text" id="firstName" maxlength="15" autocomplete="given-name">
+    <div class="err" id="errFirst"></div>
+
+    <label class="field"><span class="req">*</span>姓氏</label>
+    <input type="text" id="lastName" maxlength="15" autocomplete="family-name">
+    <div class="err" id="errLast"></div>
+
+    <label class="field"><span class="req">*</span>电子邮件地址</label>
+    <input type="email" id="email" maxlength="60" autocomplete="email">
+    <div class="err" id="errEmail"></div>
+
+    <label class="guest">
+      <input type="checkbox" id="guest">
+      加入本使命的虚拟嘉宾计划，接收与使命相关的邮件！
+    </label>
+
+    <div class="submit-row">
+      <button type="submit" id="submitBtn">提交</button>
+    </div>
+
+    <p class="form-note">
+      <b>同人致敬作品，非 NASA 官方页面。</b>本表单只在你的浏览器本地生成登机牌，
+      不会向任何服务器发送姓名或邮箱。想真实登上芯片，请点击页面底部的
+      NASA 官方入口（官方需完成 reCAPTCHA 验证）。
+    </p>
+  </form>
+
+  <div class="hero-title">
+    <span class="j2t">JOURNEY TO</span>
+    <span class="titan">TITAN</span>
+  </div>
+
+  <div class="hero-logo">
+    <svg width="58" height="44" viewBox="0 0 58 44" aria-hidden="true">
+      <g stroke="#ce542b" stroke-width="3" fill="none">
+        <ellipse cx="17" cy="14" rx="15" ry="6" transform="rotate(-18 17 14)"/>
+        <ellipse cx="41" cy="14" rx="15" ry="6" transform="rotate(18 41 14)"/>
+        <ellipse cx="17" cy="30" rx="13" ry="5" transform="rotate(14 17 30)"/>
+        <ellipse cx="41" cy="30" rx="13" ry="5" transform="rotate(-14 41 30)"/>
+      </g>
+      <rect x="27" y="8" width="4" height="30" rx="2" fill="#ce542b"/>
+      <circle cx="29" cy="6" r="4.5" fill="#ce542b"/>
+    </svg>
+    <span class="word">DRAGONFLY</span>
+  </div>
+</section>
+
+<!-- 登机牌 -->
+<section class="pass-section">
+  <h2 id="passHeading" style="display:none">你通往土卫六的旅程从这里开始</h2>
+  <canvas id="passCanvas" width="2400" height="1000"></canvas>
+  <div class="pass-actions" id="passActions">
+    <button class="dl" id="dlBtn">下载登机牌 PNG</button>
+    <a class="official" href="https://my.nasa.gov/specialevents/s/send-your-name-with-dragonfly" target="_blank" rel="noopener">前往 NASA 官方真实登记 →</a>
+  </div>
+</section>
+
+<!-- 内容分区（与官方页面一致） -->
+<section class="info-sec">
+  <div class="cols">
+    <div class="txt">
+      <h4>将你的名字加入蜻蜓号的乘客名单</h4>
+      <p>2028年，NASA将携蜻蜓号旋翼机发射，飞向太阳系中最非凡的目的地之一：土星的卫星泰坦。报名，让你的名字被刻在“蜻蜓”号上的芯片上，并获得这场大胆探索冒险的个性化登机牌。任务概述及活动详情请点击这里！ <a href="https://science.nasa.gov/mission/dragonfly/" target="_blank" rel="noopener">https://science.nasa.gov/mission/dragonfly/</a></p>
+    </div>
+    <img src="../assets/titan-scene.jpg" alt="蜻蜓号降落土卫六">
+  </div>
+</section>
+
+<section class="info-sec">
+  <div class="sec-h">目的地：泰坦</div>
+  <div class="cols">
+    <img src="../assets/section2.jpg" alt="土卫六景观">
+    <div class="txt">
+      <h4>这可不是普通的行程</h4>
+      <p>，近十亿英里之外，一个非凡的目的地正等待着你。土卫六拥有大气、河流和湖泊、四季、广袤的沙丘以及富含有机物质的景观。2034年抵达后，蜻蜓号将在这颗引人入胜的世界上从一个地方飞到另一个地方，挖掘关于这颗非凡卫星及其化学成分的线索，帮助我们理解生命的种种成分。</p>
+    </div>
+  </div>
+</section>
+
+<section class="info-sec">
+  <div class="sec-h">冒险在召唤</div>
+  <div class="cols">
+    <div class="txt">
+      <h4>您的登机牌只是开始</h4>
+      <p>，前方是一次大胆的旅程——从地球上的最后飞船准备、发射，到穿越太阳系的旅程，再到抵达土卫六。真正的冒险就在那时开始。报名时，务必加入蜻蜓使命的邮件列表，加入虚拟嘉宾计划，接收任务更新，一同踏上这段冒险之旅！</p>
+    </div>
+    <img src="../assets/section3.jpg" alt="蜻蜓号飞越土卫六沙丘">
+  </div>
+</section>
+
+<section class="info-sec">
+  <div class="sec-h">不要独自飞行</div>
+  <div class="cols">
+    <img src="../assets/section4.jpg" alt="蜻蜓号在土卫六表面">
+    <div class="txt">
+      <p>欢迎在社交媒体上告诉我们你已经加入了这场冒险。把@NASASolarSystem和你带去泰坦之旅的船员们一起标记。</p>
+      <p>关注@NASASolarSystem社交媒体，获取关于蜻蜓号及我们所有行星探险的最新动态：</p>
+      <div class="social">
+        <a href="https://www.facebook.com/NASASolarSystem" target="_blank" rel="noopener">Facebook</a>
+        <a href="https://x.com/NASASolarSystem" target="_blank" rel="noopener">X</a>
+        <a href="https://www.instagram.com/nasasolarsystem/" target="_blank" rel="noopener">Instagram</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 官方入口 -->
+<div class="cta">
+  <div class="txt">
+    <strong>想真正把名字刻上芯片？前往 NASA 官方页面登记</strong>
+    <p>官方提交需完成 reCAPTCHA 验证，截止 <b>2027 年 1 月 15 日</b>。提交后可获得官方 Boarding Pass，并正式进入 Dragonfly 乘客名单。</p>
+  </div>
+  <a href="https://my.nasa.gov/specialevents/s/send-your-name-with-dragonfly" target="_blank" rel="noopener">前往 NASA 官方 →</a>
+</div>
+
+<footer>
+  本页面为非官方同人致敬作品，与 NASA / JPL 无关联，不会收集或上传任何个人信息。<br>
+  NASA、Dragonfly 标识及任务影像归美国国家航空航天局（NASA）所有（NASA 影像属公有领域）。<br>
+  官方登记入口：<b>my.nasa.gov/specialevents/s/send-your-name-with-dragonfly</b>
+</footer>
+
+<script>
+(function () {
+  var COUNTER_TARGET = 993932;
+
+  /* ---------- 投稿计数动画 ---------- */
+  var counterEl = document.getElementById('counter');
+  var start = null;
+  function tick(ts) {
+    if (!start) start = ts;
+    var p = Math.min((ts - start) / 1600, 1);
+    var eased = 1 - Math.pow(1 - p, 3);
+    counterEl.textContent = Math.round(COUNTER_TARGET * eased).toLocaleString('en-US');
+    if (p < 1) requestAnimationFrame(tick);
+  }
+  requestAnimationFrame(tick);
+
+  /* ---------- 画布常量（设计坐标 1200x500，导出 2x） ---------- */
+  var W = 1200, H = 500, S = 2;
+  var canvas = document.getElementById('passCanvas');
+  var ctx = canvas.getContext('2d');
+
+  var imgTpl = new Image();
+  imgTpl.src = '../assets/pass-template.jpg';
+
+  function font(weight, size) {
+    return weight + ' ' + size + 'px "Inter", "Segoe UI", sans-serif';
+  }
+
+  function drawPass(first, last) {
+    ctx.setTransform(S, 0, 0, S, 0, 0);
+    ctx.clearRect(0, 0, W, H);
+
+    /* 官方空白模板铺满（2880x1200 与画布同比例 2.4:1） */
+    if (imgTpl.complete && imgTpl.naturalWidth) {
+      ctx.drawImage(imgTpl, 0, 0, W, H);
+    } else {
+      ctx.fillStyle = '#b4682e';
+      ctx.fillRect(0, 0, W, H);
+    }
+
+    /* 姓名：第一行名字、第二行姓氏（与官方版式一致） */
+    var parts = [];
+    if (first) parts.push(first);
+    if (last) parts.push(last);
+    if (!parts.length) return;
+
+    var boxW = 420, x = 400, baseY = 180, maxBottom = 305;
+    var fs = 70, lines = [], lh = 0;
+    while (fs >= 34) {
+      ctx.font = font('600', fs);
+      lines = [];
+      parts.forEach(function (p) {
+        var words = p.split(/\s+/), cur = '';
+        words.forEach(function (w) {
+          var t = cur ? cur + ' ' + w : w;
+          if (ctx.measureText(t).width > boxW && cur) { lines.push(cur); cur = w; }
+          else { cur = t; }
+        });
+        if (cur) lines.push(cur);
+      });
+      lh = fs * 1.22;
+      if (baseY + (lines.length - 1) * lh <= maxBottom) break;
+      fs -= 4;
+    }
+    ctx.font = font('600', fs);
+    ctx.fillStyle = '#000';
+    ctx.textAlign = 'left';
+    ctx.textBaseline = 'alphabetic';
+    lines.forEach(function (ln, i) {
+      ctx.fillText(ln, x, baseY + i * lh);
+    });
+  }
+
+  /* ---------- 表单逻辑 ---------- */
+  var form = document.getElementById('nameForm');
+  var submitBtn = document.getElementById('submitBtn');
+  var fields = ['firstName', 'lastName', 'email'];
+
+  function validate(showAll) {
+    var ok = true;
+    var first = document.getElementById('firstName').value.trim();
+    var last = document.getElementById('lastName').value.trim();
+    var email = document.getElementById('email').value.trim();
+    function setErr(id, msg) {
+      document.getElementById(id).textContent = showAll ? msg : '';
+      if (msg) ok = false;
+    }
+    setErr('errFirst', first ? '' : '请输入名字');
+    setErr('errLast', last ? '' : '请输入姓氏');
+    setErr('errEmail', !email ? '请输入电子邮件地址' :
+      (/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) ? '' : '邮箱格式不正确'));
+    submitBtn.classList.toggle('ready', ok);
+    return ok;
+  }
+  fields.forEach(function (id) {
+    document.getElementById(id).addEventListener('input', function () { validate(false); });
+  });
+
+  function ensureReady(cb) {
+    var pending = [];
+    if (!imgTpl.complete) pending.push(new Promise(function (res) { imgTpl.onload = res; imgTpl.onerror = res; }));
+    if (document.fonts && document.fonts.load) {
+      pending.push(document.fonts.load('600 70px "Inter"').catch(function () {}));
+    }
+    Promise.all(pending).then(cb);
+  }
+
+  function generate(first, last) {
+    ensureReady(function () {
+      drawPass(first, last);
+      canvas.classList.add('show');
+      document.getElementById('passActions').classList.add('show');
+      document.getElementById('passHeading').style.display = '';
+      canvas.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    });
+  }
+
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    if (!validate(true)) return;
+    generate(document.getElementById('firstName').value.trim(),
+             document.getElementById('lastName').value.trim());
+  });
+
+  document.getElementById('dlBtn').addEventListener('click', function () {
+    var name = (document.getElementById('firstName').value.trim() + '-' +
+                document.getElementById('lastName').value.trim()).replace(/[\\/:*?"<>|\s]+/g, '-') || 'passenger';
+    var a = document.createElement('a');
+    a.download = 'dragonfly-boarding-pass-' + name + '.png';
+    a.href = canvas.toDataURL('image/png');
+    a.click();
+  });
+
+  /* ---------- ?name= 预填 ---------- */
+  var preset = new URLSearchParams(location.search).get('name');
+  if (preset) {
+    preset = preset.slice(0, 31);
+    var sp = preset.lastIndexOf(' ');
+    if (sp > 0) {
+      document.getElementById('firstName').value = preset.slice(0, sp);
+      document.getElementById('lastName').value = preset.slice(sp + 1);
+    } else {
+      document.getElementById('firstName').value = preset;
+    }
+    generate(document.getElementById('firstName').value.trim(),
+             document.getElementById('lastName').value.trim());
+  }
+})();
+</script>
+</body>
+</html>
