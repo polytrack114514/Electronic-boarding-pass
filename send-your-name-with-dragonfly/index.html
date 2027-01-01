@@ -29,8 +29,24 @@
     justify-content: center;
     align-items: center;
     padding: 18px 0;
+    position: relative;
   }
   .topbar img { height: 54px; display: block; }
+  .back-link {
+    position: absolute;
+    left: 18px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: #fff;
+    border: 1px solid #555;
+    padding: 8px 15px;
+    font-family: "JetBrains Mono", monospace;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-decoration: none;
+  }
+  .back-link:hover { border-color: var(--accent); color: var(--accent); }
 
   /* 语言按钮条 */
   .langbar {
@@ -325,6 +341,7 @@
 
 <!-- 顶部 NASA 黑条 -->
 <div class="topbar">
+  <a class="back-link" href="../">← 返回主页</a>
   <img src="../assets/nasa-logo.svg" alt="NASA">
 </div>
 
