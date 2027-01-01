@@ -22,6 +22,7 @@
 │   ├── titan-scene.jpg                 # 土卫六场景图
 │   ├── section2.jpg / section3.jpg / section4.jpg   # 内容分区配图
 │   ├── nasa-logo.svg                   # 顶部 NASA 标识
+│   ├── Inter-SemiBold.woff2            # 画布用字体（本地打包，不依赖 Google Fonts）
 │   └── ...
 └── README.md
 ```
@@ -55,7 +56,8 @@ python3 -m http.server 8000
 ## 技术说明
 
 - 无框架、无构建步骤，HTML + CSS + 原生 JavaScript 单文件实现
-- 字体通过 Google Fonts 加载（Inter / JetBrains Mono），并用 `document.fonts.load()` 确保字体就绪后再绘制文字
+- 页面 UI 字体通过 Google Fonts 加载（Inter / JetBrains Mono）；登机牌画布姓名使用本地打包的 `assets/Inter-SemiBold.woff2`，不依赖外网字体服务
+- 提交时最多等字体/模板 600ms，超时先用回退字体绘制，字体到位后自动重绘
 - 模板图片未加载完成时会先绘制纯色兜底，避免空白画布
 - 下载使用 `canvas.toDataURL('image/png')` 生成临时 `<a>` 触发，不依赖任何后端
 

@@ -6,9 +6,18 @@
 <title>Send Your Name with Dragonfly · 寄名蜻蜓号（同人致敬）</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
-<!-- 提前下载 2MB 模板图，避免提交时才开始拉取 -->
+<!-- 提前下载 2MB 模板图与画布字体，避免提交时才开始拉取 -->
 <link rel="preload" as="image" href="../assets/pass-template.jpg">
+<link rel="preload" as="font" type="font/woff2" href="../assets/Inter-SemiBold.woff2" crossorigin>
 <style>
+  /* 画布用字体本地打包，不再依赖 Google Fonts */
+  @font-face {
+    font-family: "Inter Pass";
+    src: url("../assets/Inter-SemiBold.woff2") format("woff2");
+    font-weight: 600;
+    font-style: normal;
+    font-display: swap;
+  }
   :root {
     --blue: #1fabf8;
     --blue-dark: #1b6de0;
@@ -526,17 +535,18 @@
   var imgTpl = new Image();
   imgTpl.src = '../assets/pass-template.jpg';
 
-  /* 预热：页面一加载就开始下载模板图并加载字体，
-     把等待时间挪到用户填表单的阶段，提交时通常已就绪 */
+  /* 预热：页面一加载就开始下载模板图并加载本地字体，
+     最多等 600ms，超时先用回退字体画出来，字体到位后自动重绘 */
   function withTimeout(p, ms) {
     return Promise.race([p, new Promise(function (r) { setTimeout(r, ms); })]);
   }
-  var fontReady = (document.fonts && document.fonts.load)
-    ? withTimeout(document.fonts.load('600 50px "Inter"').catch(function () {}), 5000)
+  var fontLoad = (document.fonts && document.fonts.load)
+    ? document.fonts.load('600 50px "Inter Pass"').catch(function () {})
     : Promise.resolve();
+  var fontReady = withTimeout(fontLoad, 600);
 
   function font(weight, size) {
-    return weight + ' ' + size + 'px "Inter", "Segoe UI", sans-serif';
+    return weight + ' ' + size + 'px "Inter Pass", "Inter", "Segoe UI", sans-serif';
   }
 
   function drawPass(first, last) {
@@ -627,7 +637,10 @@
     submitBtn.textContent = on ? '生成中…' : '提交';
   }
 
+  var lastPass = null;
+
   function generate(first, last) {
+    lastPass = { first: first, last: last };
     setLoading(true);
     loadingEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
     ensureReady(function () {
@@ -638,6 +651,11 @@
       setLoading(false);
     });
   }
+
+  /* 若首次绘制时字体还没到（走了回退字体），字体就绪后自动重绘 */
+  fontLoad.then(function () {
+    if (lastPass && canvas.classList.contains('show')) drawPass(lastPass.first, lastPass.last);
+  });
 
   form.addEventListener('submit', function (e) {
     e.preventDefault();
