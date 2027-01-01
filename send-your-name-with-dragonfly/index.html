@@ -6,6 +6,8 @@
 <title>Send Your Name with Dragonfly · 寄名蜻蜓号（同人致敬）</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+<!-- 提前下载 2MB 模板图，避免提交时才开始拉取 -->
+<link rel="preload" as="image" href="../assets/pass-template.jpg">
 <style>
   :root {
     --blue: #1fabf8;
@@ -221,6 +223,26 @@
     box-shadow: 0 3px 14px rgba(0,0,0,.15);
   }
   #passCanvas.show { display: block; }
+  .pass-loading {
+    display: none;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--blue-dark);
+    margin-top: 6px;
+  }
+  .pass-loading.show { display: flex; }
+  .pass-loading .spin {
+    width: 16px;
+    height: 16px;
+    border: 3px solid #cfe3f7;
+    border-top-color: var(--blue-dark);
+    border-radius: 50%;
+    animation: spin .8s linear infinite;
+  }
+  @keyframes spin { to { transform: rotate(360deg); } }
   .pass-actions {
     display: none;
     gap: 14px;
@@ -408,6 +430,7 @@
 <!-- 登机牌 -->
 <section class="pass-section">
   <h2 id="passHeading" style="display:none">你通往土卫六的旅程从这里开始</h2>
+  <div class="pass-loading" id="passLoading"><span class="spin"></span>正在生成登机牌…</div>
   <canvas id="passCanvas" width="2400" height="1000"></canvas>
   <div class="pass-actions" id="passActions">
     <button class="dl" id="dlBtn">下载登机牌 PNG</button>
@@ -503,6 +526,15 @@
   var imgTpl = new Image();
   imgTpl.src = '../assets/pass-template.jpg';
 
+  /* 预热：页面一加载就开始下载模板图并加载字体，
+     把等待时间挪到用户填表单的阶段，提交时通常已就绪 */
+  function withTimeout(p, ms) {
+    return Promise.race([p, new Promise(function (r) { setTimeout(r, ms); })]);
+  }
+  var fontReady = (document.fonts && document.fonts.load)
+    ? withTimeout(document.fonts.load('600 70px "Inter"').catch(function () {}), 5000)
+    : Promise.resolve();
+
   function font(weight, size) {
     return weight + ' ' + size + 'px "Inter", "Segoe UI", sans-serif';
   }
@@ -579,20 +611,30 @@
 
   function ensureReady(cb) {
     var pending = [];
-    if (!imgTpl.complete) pending.push(new Promise(function (res) { imgTpl.onload = res; imgTpl.onerror = res; }));
-    if (document.fonts && document.fonts.load) {
-      pending.push(document.fonts.load('600 70px "Inter"').catch(function () {}));
-    }
+    if (!imgTpl.complete) pending.push(new Promise(function (res) {
+      imgTpl.onload = res; imgTpl.onerror = res;
+    }));
+    pending.push(fontReady);
     Promise.all(pending).then(cb);
   }
 
+  var loadingEl = document.getElementById('passLoading');
+
+  function setLoading(on) {
+    loadingEl.classList.toggle('show', on);
+    submitBtn.disabled = on;
+    submitBtn.textContent = on ? '生成中…' : '提交';
+  }
+
   function generate(first, last) {
+    setLoading(true);
+    loadingEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
     ensureReady(function () {
       drawPass(first, last);
       canvas.classList.add('show');
       document.getElementById('passActions').classList.add('show');
       document.getElementById('passHeading').style.display = '';
-      canvas.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      setLoading(false);
     });
   }
 
