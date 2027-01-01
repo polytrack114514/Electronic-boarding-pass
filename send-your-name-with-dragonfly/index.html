@@ -532,7 +532,7 @@
     return Promise.race([p, new Promise(function (r) { setTimeout(r, ms); })]);
   }
   var fontReady = (document.fonts && document.fonts.load)
-    ? withTimeout(document.fonts.load('600 70px "Inter"').catch(function () {}), 5000)
+    ? withTimeout(document.fonts.load('600 50px "Inter"').catch(function () {}), 5000)
     : Promise.resolve();
 
   function font(weight, size) {
@@ -557,8 +557,9 @@
     if (last) parts.push(last);
     if (!parts.length) return;
 
-    var boxW = 420, x = 400, baseY = 180, maxBottom = 305;
-    var fs = 70, lines = [], lh = 0;
+    /* 版式参数按官方样例图实测：50px / 行高 1.1em / 左起 x=408 / 首行基线 y=180 */
+    var boxW = 420, x = 408, baseY = 180, maxBottom = 250;
+    var fs = 50, lines = [], lh = 0;
     while (fs >= 34) {
       ctx.font = font('600', fs);
       lines = [];
@@ -571,7 +572,7 @@
         });
         if (cur) lines.push(cur);
       });
-      lh = fs * 1.22;
+      lh = fs * 1.1;
       if (baseY + (lines.length - 1) * lh <= maxBottom) break;
       fs -= 4;
     }
