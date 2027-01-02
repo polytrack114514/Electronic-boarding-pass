@@ -743,6 +743,70 @@
     return weight + ' ' + size + 'px "Inter Pass", "Inter", "Segoe UI", sans-serif';
   }
 
+  /* ---------- 水印：仿盖章 + 底部信息条 ---------- */
+  var WM_FONT = '"Inter Pass", "Inter", "Segoe UI", "Microsoft YaHei", Arial, sans-serif';
+
+  function drawArcText(text, cx, cy, r, centerAngle, fontSize, bottom) {
+    ctx.save();
+    ctx.font = '600 ' + fontSize + 'px ' + WM_FONT;
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'alphabetic';
+    var widths = [], total = 0, i;
+    for (i = 0; i < text.length; i++) {
+      var cw = ctx.measureText(text[i]).width + fontSize * 0.18;
+      widths.push(cw);
+      total += cw;
+    }
+    var totalAngle = total / r;
+    var a = bottom ? centerAngle + totalAngle / 2 : centerAngle - totalAngle / 2;
+    for (i = 0; i < text.length; i++) {
+      var da = widths[i] / r;
+      var mid = bottom ? a - da / 2 : a + da / 2;
+      ctx.save();
+      ctx.translate(cx + r * Math.cos(mid), cy + r * Math.sin(mid));
+      ctx.rotate(bottom ? mid - Math.PI / 2 : mid + Math.PI / 2);
+      ctx.fillText(text[i], 0, 0);
+      ctx.restore();
+      a = bottom ? a - da : a + da;
+    }
+    ctx.restore();
+  }
+
+  function drawStamp(cx, cy, R) {
+    ctx.save();
+    ctx.translate(cx, cy);
+    ctx.rotate(-0.21);            /* 略微倾斜，像手盖的章 */
+    var ink = 'rgba(190, 36, 28, 0.6)';
+    ctx.strokeStyle = ink;
+    ctx.fillStyle = ink;
+    ctx.lineWidth = 2.2;
+    ctx.beginPath(); ctx.arc(0, 0, R, 0, Math.PI * 2); ctx.stroke();
+    ctx.lineWidth = 1;
+    ctx.beginPath(); ctx.arc(0, 0, R - 14, 0, Math.PI * 2); ctx.stroke();
+    drawArcText('NOT OFFICIAL', 0, 0, R - 11, -Math.PI / 2, 7.5, false);
+    drawArcText('FAN MADE', 0, 0, R - 11, Math.PI / 2, 7.5, true);
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+    ctx.font = '600 15px ' + WM_FONT;
+    ctx.fillText('非官方', 0, -1);
+    ctx.font = '600 6.5px ' + WM_FONT;
+    ctx.fillText('同人致敬', 0, 12.5);
+    ctx.restore();
+  }
+
+  function drawWatermark(cx, cy, R, barH) {
+    drawStamp(cx, cy, R);
+    ctx.save();
+    ctx.fillStyle = 'rgba(8, 10, 14, 0.62)';
+    ctx.fillRect(0, H - barH, W, barH);
+    ctx.fillStyle = 'rgba(255, 255, 255, 0.92)';
+    ctx.font = '600 11px ' + WM_FONT;
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+    ctx.fillText('同人致敬 · 非 NASA 官方 · polytrack114514.github.io', W / 2, H - barH / 2 + 0.5);
+    ctx.restore();
+  }
+
   function drawPass(first, last) {
     ctx.setTransform(S, 0, 0, S, 0, 0);
     ctx.clearRect(0, 0, W, H);
@@ -787,6 +851,7 @@
     lines.forEach(function (ln, i) {
       ctx.fillText(ln, x, baseY + i * lh);
     });
+    drawWatermark(1110, 287, 42, 24);
   }
 
   /* ---------- 表单逻辑 ---------- */
