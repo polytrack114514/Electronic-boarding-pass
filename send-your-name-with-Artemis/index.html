@@ -491,10 +491,10 @@
       ctx.fillRect(0, 0, W, H);
     }
 
-    /* 姓名：名字 + 姓氏（姓氏大写）写在同一行，与官方样例版式一致 */
+    /* 姓名：名字 + 姓氏写在同一行（保持输入原样大小写），与官方样例版式一致 */
     var parts = [];
     if (first) parts.push(first);
-    if (last) parts.push(last.toUpperCase());
+    if (last) parts.push(last);
     if (!parts.length) return;
     var text = parts.join(' ');
 
