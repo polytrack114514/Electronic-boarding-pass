@@ -18,6 +18,7 @@
 ```
 .
 ├── index.html                          # 项目主页（深色卡片式导航）
+├── favicon.svg / favicon.ico / apple-touch-icon.png   # 站点专属图标（深色底 + 橙色登机牌票券）
 ├── send-your-name-with-dragonfly/
 │   └── index.html                      # Dragonfly 登机牌生成页
 ├── send-your-name-with-Artemis/
