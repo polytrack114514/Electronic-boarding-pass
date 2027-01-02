@@ -8,9 +8,9 @@
 <link rel="icon" href="../favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="../apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
 <!-- 提前下载登机牌模板与画布字体，避免提交时才开始拉取 -->
-<link rel="preload" as="image" href="../assets/artemis-I-pass-template.png">
+<link rel="preload" as="image" href="../assets/artemis-I-pass-template.webp" fetchpriority="high">
 <link rel="preload" as="font" type="font/woff2" href="../assets/Inter-SemiBold.woff2" crossorigin>
 <style>
   /* 画布用字体本地打包，不再依赖 Google Fonts */
@@ -321,7 +321,7 @@
   .fb-hint { font-size: 11.5px; color: #7f93b0; margin-top: 4px; letter-spacing: 1px; }
 
   /* 打印出场动画：从左到右「打印」出登机牌 */
-  #passCanvas.printing { animation: printReveal 1.5s cubic-bezier(.22, .61, .36, 1) both; }
+  #passCanvas.printing { animation: printReveal 1s cubic-bezier(.22, .61, .36, 1) both; }
   @keyframes printReveal {
     from { clip-path: inset(0 100% 0 0); }
     to { clip-path: inset(0 0 0 0); }
@@ -587,17 +587,17 @@
   var ctx = canvas.getContext('2d');
 
   var imgTpl = new Image();
-  imgTpl.src = '../assets/artemis-I-pass-template.png';
+  imgTpl.src = '../assets/artemis-I-pass-template.webp';
 
   /* 预热：页面一加载就开始下载模板图并加载本地字体，
-     最多等 600ms，超时先用回退字体画出来，字体到位后自动重绘 */
+     最多等 250ms，超时先用回退字体画出来，字体到位后自动重绘 */
   function withTimeout(p, ms) {
     return Promise.race([p, new Promise(function (r) { setTimeout(r, ms); })]);
   }
   var fontLoad = (document.fonts && document.fonts.load)
     ? document.fonts.load('600 44px "Inter Pass"').catch(function () {})
     : Promise.resolve();
-  var fontReady = withTimeout(fontLoad, 600);
+  var fontReady = withTimeout(fontLoad, 250);
 
   function font(weight, size) {
     return weight + ' ' + size + 'px "Inter Pass", "Inter", "Segoe UI", sans-serif';
