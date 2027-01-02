@@ -565,8 +565,12 @@
   </div>
 </footer>
 
+<script src="../assets/i18n.js"></script>
 <script>
 (function () {
+  /* 多语言：返回当前语言对应文案（中文原样返回，英文查 assets/i18n.js 词典） */
+  function T(s) { return window.EBP ? window.EBP.t(s) : s; }
+
   var COUNTER_TARGET = 3400000;
 
   /* ---------- 投稿计数动画 ---------- */
@@ -647,10 +651,22 @@
     drawArcText('FAN MADE', 0, 0, R - 11, Math.PI / 2, 7.5, true);
     ctx.textAlign = 'center';
     ctx.textBaseline = 'middle';
-    ctx.font = '600 15px ' + WM_FONT;
-    ctx.fillText('非官方', 0, -1);
-    ctx.font = '600 6.5px ' + WM_FONT;
-    ctx.fillText('同人致敬', 0, 12.5);
+    var center = T('非官方');
+    var cfs = 15;
+    ctx.font = '600 ' + cfs + 'px ' + WM_FONT;
+    while (cfs > 7 && ctx.measureText(center).width > R * 1.28) {
+      cfs -= 0.5;
+      ctx.font = '600 ' + cfs + 'px ' + WM_FONT;
+    }
+    ctx.fillText(center, 0, -1);
+    var sub = T('同人致敬');
+    var sfs = 6.5;
+    ctx.font = '600 ' + sfs + 'px ' + WM_FONT;
+    while (sfs > 4.5 && ctx.measureText(sub).width > R * 1.05) {
+      sfs -= 0.5;
+      ctx.font = '600 ' + sfs + 'px ' + WM_FONT;
+    }
+    ctx.fillText(sub, 0, 12.5);
     ctx.restore();
   }
 
@@ -663,7 +679,7 @@
     ctx.font = '600 11px ' + WM_FONT;
     ctx.textAlign = 'center';
     ctx.textBaseline = 'middle';
-    ctx.fillText('同人致敬 · 非 NASA 官方 · polytrack114514.github.io/Electronic-boarding-pass/', W / 2, H - barH / 2 + 0.5);
+    ctx.fillText(T('同人致敬 · 非 NASA 官方 · polytrack114514.github.io/Electronic-boarding-pass/'), W / 2, H - barH / 2 + 0.5);
     ctx.restore();
   }
 
@@ -723,10 +739,10 @@
       document.getElementById(id).textContent = showAll ? msg : '';
       if (msg) ok = false;
     }
-    setErr('errFirst', first ? '' : '请输入名字');
-    setErr('errLast', last ? '' : '请输入姓氏');
-    setErr('errEmail', !email ? '请输入电子邮件地址' :
-      (/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) ? '' : '邮箱格式不正确'));
+    setErr('errFirst', first ? '' : T('请输入名字'));
+    setErr('errLast', last ? '' : T('请输入姓氏'));
+    setErr('errEmail', !email ? T('请输入电子邮件地址') :
+      (/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) ? '' : T('邮箱格式不正确')));
     submitBtn.classList.toggle('ready', ok);
     return ok;
   }
@@ -748,7 +764,7 @@
   function setLoading(on) {
     loadingEl.classList.toggle('show', on);
     submitBtn.disabled = on;
-    submitBtn.textContent = on ? '生成中…' : '提交';
+    submitBtn.textContent = on ? T('生成中…') : T('提交');
   }
 
   var lastPass = null;
@@ -775,6 +791,11 @@
     if (lastPass && canvas.classList.contains('show')) drawPass(lastPass.first, lastPass.last);
   });
 
+  /* 切换语言时重绘水印文字 */
+  document.addEventListener('ebp:langchange', function () {
+    if (lastPass && canvas.classList.contains('show')) drawPass(lastPass.first, lastPass.last);
+  });
+
   form.addEventListener('submit', function (e) {
     e.preventDefault();
     if (!validate(true)) return;
@@ -796,7 +817,7 @@
   var flipBtn = document.getElementById('flipBtn');
   function setFlip(on) {
     flipWrap.classList.toggle('flipped', on);
-    flipBtn.textContent = on ? '翻回正面' : '翻面看小知识';
+    flipBtn.textContent = on ? T('翻回正面') : T('翻面看小知识');
   }
   function toggleFlip() { setFlip(!flipWrap.classList.contains('flipped')); }
   flipWrap.addEventListener('click', toggleFlip);

@@ -423,8 +423,12 @@
   本站为同人致敬作品，与 NASA 无关联 · 最后更新：2027年1月2日
 </footer>
 
+<script src="assets/i18n.js"></script>
 <script>
 (function () {
+  /* 多语言：返回当前语言对应文案（中文原样返回，英文查 assets/i18n.js 词典） */
+  function T(s) { return window.EBP ? window.EBP.t(s) : s; }
+
   /* ---------- 关键日期倒计时（Dragonfly 官方登记 2027-01-15 美东时间截止） ---------- */
   var DEADLINE = Date.parse('2027-01-16T04:59:59Z');
   var bar = document.getElementById('cdBar');
@@ -437,7 +441,7 @@
     var left = DEADLINE - Date.now();
     if (left <= 0) {
       bar.classList.add('done');
-      labelEl.innerHTML = '<b>关键日期：</b>Dragonfly 官方登记已截止';
+      labelEl.innerHTML = T('<b>关键日期：</b>Dragonfly 官方登记已截止');
       boxesEl.style.display = 'none';
       return;
     }
