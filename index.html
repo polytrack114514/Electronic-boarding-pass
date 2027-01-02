@@ -19,6 +19,7 @@
     --muted: #8a8a92;
   }
   * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
   body {
     background: var(--bg);
     color: var(--text);
@@ -46,7 +47,7 @@
 
   .grid {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(min(310px, 100%), 1fr));
     gap: 24px;
     width: 100%;
     max-width: 1040px;
@@ -107,6 +108,21 @@
   }
   footer a { color: var(--muted); }
   footer a:hover { color: var(--accent); }
+
+  /* 手机端（<=600px）细节优化 */
+  @media (max-width: 600px) {
+    body { padding: 36px 14px 32px; }
+    header { margin-bottom: 28px; }
+    .badge { font-size: 11px; letter-spacing: 2px; padding: 4px 10px; margin-bottom: 14px; }
+    h1 { font-size: 28px; }
+    .sub { font-size: 13.5px; }
+    .grid { gap: 16px; }
+    .card .body { padding: 16px 16px 18px; }
+    .card h2 { font-size: 18px; }
+    .card p { font-size: 13.5px; }
+    .card.soon { min-height: 160px; }
+    footer { margin-top: 36px; }
+  }
 </style>
 </head>
 <body>

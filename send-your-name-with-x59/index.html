@@ -21,6 +21,7 @@
     --text: #1a1a1a;
   }
   * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
   body {
     font-family: "Inter", "Segoe UI", "Microsoft YaHei", sans-serif;
     background: #ffffff;
@@ -165,6 +166,23 @@
   }
   .form-note b { color: var(--red-orange); }
 
+  /* 自定义字段（可折叠） */
+  .custom-fields {
+    margin-top: 14px;
+    border-top: 1px dashed var(--border);
+    padding-top: 10px;
+  }
+  .custom-fields summary {
+    cursor: pointer;
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--blue-dark);
+    user-select: none;
+    outline: none;
+  }
+  .custom-fields summary:hover { color: #155ac0; }
+  .custom-fields label.field { margin: 10px 0 4px; font-size: 13px; }
+
   /* Hero 右侧标题 */
   .hero-title {
     position: absolute;
@@ -211,6 +229,9 @@
     box-shadow: 0 3px 14px rgba(0,0,0,.15);
   }
   #passCanvas.show { display: block; }
+  .pass-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+  .swipe-hint { display: none; margin-top: 8px; font-size: 12.5px; color: #777; }
+  .swipe-hint.show { display: block; }
   .pass-loading {
     display: none;
     align-items: center;
@@ -334,6 +355,40 @@
     .hero-title .model { font-size: 58px; }
     .hero-title .syw { font-size: 20px; }
   }
+  @media (min-width: 901px) {
+    .swipe-hint { display: none !important; }
+  }
+  /* 手机端（<=600px）细节优化 */
+  @media (max-width: 600px) {
+    .topbar { padding: 12px 0; }
+    .topbar img { height: 40px; }
+    .back-link { left: 10px; padding: 6px 10px; font-size: 12px; }
+    .langbar { padding: 8px 12px 0; }
+    .langbar a { font-size: 13px; padding: 6px 12px; }
+    .banner { font-size: 14px; padding: 11px 14px; margin-top: 10px; }
+    .hero { margin-top: 12px; padding: 16px 12px 280px; min-height: 0; }
+    .form-card { padding: 16px 16px 14px; }
+    .form-card h2 { font-size: 14px; margin-bottom: 12px; }
+    .form-card label.field { margin: 12px 0 4px; }
+    .form-card input[type=text], .form-card input[type=email] { font-size: 16px; padding: 9px 10px; }  /* 16px 防止 iOS 聚焦时自动放大 */
+    .custom-fields label.field { font-size: 12.5px; }
+    .hero-title { bottom: 40px; right: 14px; left: 14px; }
+    .hero-title .model { font-size: 46px; }
+    .hero-title .syw { font-size: 15px; letter-spacing: 4px; }
+    .pass-section { padding: 28px 12px 6px; }
+    .pass-section h2 { font-size: 19px; margin-bottom: 16px; }
+    #passCanvas { min-width: 720px; }   /* 手机上可左右滑动查看登机牌细节 */
+    .pass-actions { gap: 10px; }
+    .pass-actions button, .pass-actions a { flex: 1 1 100%; padding: 12px 16px; }
+    .info-sec { margin-top: 34px; padding: 0 14px; }
+    .info-sec .sec-h { font-size: 18px; }
+    .info-sec p { font-size: 14px; text-align: left; }
+    .cta { margin: 34px 12px 0; padding: 18px 16px; gap: 14px; }
+    .cta strong { font-size: 15.5px; }
+    .cta a { width: 100%; text-align: center; padding: 12px 16px; }
+    .site-footer .inner { padding: 26px 14px 22px; }
+    .site-footer .flogo { height: 34px; margin-bottom: 12px; }
+  }
 </style>
 </head>
 <body>
@@ -356,15 +411,15 @@
   <form class="form-card" id="nameForm" novalidate>
     <h2>把你的名字写上登机牌！提交你的名字和邮箱，生成专属 X-59 登机牌！</h2>
 
-    <label class="field"><span class="req">*</span>名字</label>
+    <label class="field" for="firstName"><span class="req">*</span>名字</label>
     <input type="text" id="firstName" maxlength="15" autocomplete="given-name">
     <div class="err" id="errFirst"></div>
 
-    <label class="field"><span class="req">*</span>姓氏</label>
+    <label class="field" for="lastName"><span class="req">*</span>姓氏</label>
     <input type="text" id="lastName" maxlength="15" autocomplete="family-name">
     <div class="err" id="errLast"></div>
 
-    <label class="field"><span class="req">*</span>电子邮件地址</label>
+    <label class="field" for="email"><span class="req">*</span>电子邮件地址</label>
     <input type="email" id="email" maxlength="60" autocomplete="email">
     <div class="err" id="errEmail"></div>
 
@@ -372,6 +427,25 @@
       <input type="checkbox" id="guest">
       加入 NASA 航空虚拟乘客名单，接收与 Quesst 任务相关的邮件！
     </label>
+
+    <details class="custom-fields">
+      <summary>自定义登机牌字段（可选，留空用默认值）</summary>
+
+      <label class="field" for="fLocation">出发地 FLIGHT LOCATION</label>
+      <input type="text" id="fLocation" maxlength="30" placeholder="EDWARDS AIR FORCE BASE, CA">
+
+      <label class="field" for="fTime">起飞时间 DEPARTURE TIME</label>
+      <input type="text" id="fTime" maxlength="14" placeholder="9:00 AM PDT">
+
+      <label class="field" for="fDuration">飞行时长 FLIGHT DURATION</label>
+      <input type="text" id="fDuration" maxlength="14" placeholder="1 HR 30 MIN">
+
+      <label class="field" for="fScheduled">计划航班 SCHEDULED FLIGHT</label>
+      <input type="text" id="fScheduled" maxlength="10" placeholder="TBD 2027">
+
+      <label class="field" for="fFlyer">常旅客编号 FREQUENT FLYER NUMBER</label>
+      <input type="text" id="fFlyer" maxlength="10" placeholder="留空按姓名生成 X59-XXXX">
+    </details>
 
     <div class="submit-row">
       <button type="submit" id="submitBtn">提交</button>
@@ -394,7 +468,8 @@
 <section class="pass-section">
   <h2 id="passHeading" style="display:none">你的安静超音速之旅从这里开始</h2>
   <div class="pass-loading" id="passLoading"><span class="spin"></span>正在生成登机牌…</div>
-  <canvas id="passCanvas" width="2592" height="1001"></canvas>
+  <div class="pass-wrap"><canvas id="passCanvas" width="2592" height="1001"></canvas></div>
+  <div class="swipe-hint" id="swipeHint">← 左右滑动查看完整登机牌 →</div>
   <div class="pass-actions" id="passActions">
     <button class="dl" id="dlBtn">下载登机牌 PNG</button>
     <a class="official" href="https://www.nasa.gov/x59/" target="_blank" rel="noopener">前往 NASA 官方页面 →</a>
@@ -474,7 +549,26 @@
     return 'X59-' + num;
   }
 
-  function drawPass(first, last) {
+  /* 默认字段值（表单留空时使用） */
+  var DEFAULTS = {
+    location: 'EDWARDS AIR FORCE BASE, CA',
+    time: '9:00 AM PDT',
+    duration: '1 HR 30 MIN',
+    scheduled: 'TBD 2027'
+  };
+
+  function readCustom() {
+    function v(id) { return document.getElementById(id).value.trim(); }
+    return {
+      location: v('fLocation') || DEFAULTS.location,
+      time: v('fTime') || DEFAULTS.time,
+      duration: v('fDuration') || DEFAULTS.duration,
+      scheduled: v('fScheduled') || DEFAULTS.scheduled,
+      flyer: v('fFlyer')   /* 留空则按姓名生成 */
+    };
+  }
+
+  function drawPass(first, last, custom) {
     ctx.setTransform(S, 0, 0, S, 0, 0);
     ctx.clearRect(0, 0, W, H);
     ctx.imageSmoothingEnabled = true;
@@ -491,14 +585,16 @@
     var name = [first, last].filter(Boolean).join(' ');
     if (!name) return;
 
+    var c = custom || readCustom();
+
     /* 各字段位置 = 官方 PDF AcroForm 字段矩形（左起 x / 上边 y / 下边 y / 可用宽度 / 字号） */
     drawField(first, 407.7, 126.9, 176.7, 579.7, 52.4, true);                           /* FIRST NAME（Arial-Bold 32pt） */
     drawField(last, 407.7, 197.8, 248.0, 339.3, 39.3, true);                            /* LAST NAME（Arial-Bold 24pt） */
-    drawField('EDWARDS AIR FORCE BASE, CA', 407.7, 276.3, 297.5, 346.4, 19.6, false);  /* FLIGHT LOCATION（Arial 12pt） */
-    drawField('9:00 AM PDT', 407.7, 337.6, 358.8, 153.2, 19.6, false);                  /* DEPARTURE TIME（Arial 12pt） */
-    drawField('1 HR 30 MIN', 695.1, 337.6, 358.8, 157.9, 19.6, false);                  /* FLIGHT DURATION（Arial 12pt） */
-    drawField('TBD 2027', 407.7, 425.9, 463.6, 223.9, 39.3, false);                     /* SCHEDULED FLIGHT（Arial 24pt） */
-    drawField(flyerNo(first, last), 1208.8, 441.3, 462.5, 75.4, 19.6, false);           /* FREQUENT FLYER NUMBER（Arial 12pt） */
+    drawField(c.location, 407.7, 276.3, 297.5, 346.4, 19.6, false);                     /* FLIGHT LOCATION（Arial 12pt） */
+    drawField(c.time, 407.7, 337.6, 358.8, 153.2, 19.6, false);                         /* DEPARTURE TIME（Arial 12pt） */
+    drawField(c.duration, 695.1, 337.6, 358.8, 157.9, 19.6, false);                     /* FLIGHT DURATION（Arial 12pt） */
+    drawField(c.scheduled, 407.7, 425.9, 463.6, 223.9, 39.3, false);                    /* SCHEDULED FLIGHT（Arial 24pt） */
+    drawField(c.flyer || flyerNo(first, last), 1208.8, 441.3, 462.5, 75.4, 19.6, false); /* FREQUENT FLYER NUMBER（Arial 12pt） */
   }
 
   /* ---------- 表单逻辑 ---------- */
@@ -545,8 +641,9 @@
     setLoading(true);
     loadingEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
     ensureReady(function () {
-      drawPass(first, last);
+      drawPass(first, last, readCustom());
       canvas.classList.add('show');
+      document.getElementById('swipeHint').classList.add('show');
       document.getElementById('passActions').classList.add('show');
       document.getElementById('passHeading').style.display = '';
       setLoading(false);
