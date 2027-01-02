@@ -1,13 +1,17 @@
 # Electronic-boarding-pass · 电子登机牌
 
-一个纯前端的趣味网页项目：输入你的名字，1:1 复刻 NASA 官方模板，生成专属的 Dragonfly（蜻蜓号）飞往土卫六的登机牌，并可下载为 PNG。
+一个纯前端的趣味网页项目：输入你的名字，1:1 复刻 NASA 官方模板，生成专属的登机牌并可下载为 PNG。目前包含两个页面：
+
+- **JOURNEY TO TITAN**：Dragonfly（蜻蜓号）飞往土卫六的登机牌
+- **SEND YOUR NAME WITH ARTEMIS II**：Artemis II 载人绕月任务的登机牌
 
 > 本项目为同人致敬作品，与 NASA / JPL 无关联。表单只在浏览器本地生成登机牌，不会向任何服务器发送姓名或邮箱。
 
 ## 在线访问
 
 - 项目主页：`https://polytrack114514.github.io/Electronic-boarding-pass/`
-- 登机牌页：`https://polytrack114514.github.io/Electronic-boarding-pass/send-your-name-with-dragonfly/`
+- 登机牌页（Dragonfly）：`https://polytrack114514.github.io/Electronic-boarding-pass/send-your-name-with-dragonfly/`
+- 登机牌页（Artemis II）：`https://polytrack114514.github.io/Electronic-boarding-pass/send-your-name-with-Artemis/`
 
 ## 项目结构
 
@@ -15,10 +19,15 @@
 .
 ├── index.html                          # 项目主页（深色卡片式导航）
 ├── send-your-name-with-dragonfly/
-│   └── index.html                      # 登机牌生成页（核心功能）
+│   └── index.html                      # Dragonfly 登机牌生成页
+├── send-your-name-with-Artemis/
+│   └── index.html                      # Artemis II 登机牌生成页
 ├── assets/
-│   ├── pass-template.jpg               # 官方空白登机牌模板（绘制底图）
-│   ├── hero-source.webp                # Hero 区背景
+│   ├── pass-template.jpg               # Dragonfly 官方空白登机牌模板
+│   ├── artemis-pass-template.png       # Artemis II 官方空白登机牌模板
+│   ├── artemis-pass-sample.jpg         # Artemis II 登机牌样例（主页卡片缩略图）
+│   ├── artemis-hero.jpg                # Artemis 页 Hero 背景（Artemis I 夜间发射）
+│   ├── hero-source.webp                # Dragonfly 页 Hero 区背景
 │   ├── titan-scene.jpg                 # 土卫六场景图
 │   ├── section2.jpg / section3.jpg / section4.jpg   # 内容分区配图
 │   ├── nasa-logo.svg                   # 顶部 NASA 标识
@@ -30,8 +39,10 @@
 ## 功能特性
 
 - **姓名表单**：名字 / 姓氏 / 邮箱必填校验，邮箱格式实时检查，提交按钮随校验状态高亮
-- **登机牌生成**：Canvas 在官方模板上按官方样例实测版式绘制姓名（Inter 600、50px、行高 1.1em、左起 x=408、首行基线 y=180），字号自动从 50px 递减以适配长名字，换行与行高自适应
-- **高清导出**：画布设计尺寸 1200×500，按 2x 导出为 2400×1000 PNG，文件名含姓名
+- **登机牌生成**：Canvas 在官方模板上按官方样例实测版式绘制姓名
+  - Dragonfly：Inter 600、50px、行高 1.1em、左起 x=408、首行基线 y=180，字号自动从 50px 递减，换行与行高自适应
+  - Artemis II：名字 + 姓氏（姓氏自动大写）写在同一行，Inter 600 加轻微描边、44px、左起 x=444、基线 y=185，超宽时自动缩小字号
+- **高清导出**：按 2x 导出 PNG，文件名含姓名（Dragonfly 2400×1000 / Artemis II 2592×1070）
 - **投稿计数动画**：横幅数字带缓动动画滚动到目标值
 - **URL 预填**：`?name=名字` 自动填充表单并直接生成登机牌
 - **响应式**：900px 以下 Hero 区与图文分区改为纵向堆叠
@@ -63,4 +74,4 @@ python3 -m http.server 8000
 
 ## 许可与署名
 
-NASA、Dragonfly 标识及任务影像归美国国家航空航天局（NASA）所有，NASA 影像属公有领域。本页面不收集或上传任何个人信息。
+NASA、Dragonfly、Artemis 标识及任务影像归美国国家航空航天局（NASA）所有，NASA 影像属公有领域。本页面不收集或上传任何个人信息。
