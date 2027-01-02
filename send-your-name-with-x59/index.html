@@ -1,0 +1,589 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Send Your Name with X-59 · 寄名 X-59（同人致敬）</title>
+<link rel="icon" href="../favicon.ico" sizes="any">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+<!-- 提前下载登机牌模板，避免提交时才开始拉取 -->
+<link rel="preload" as="image" href="../assets/x59-pass-template.png">
+<style>
+  :root {
+    --blue: #1fabf8;
+    --blue-dark: #1b6de0;
+    --red-orange: #ce542b;
+    --gray-btn: #c9c7c5;
+    --border: #d5d5d5;
+    --text: #1a1a1a;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: "Inter", "Segoe UI", "Microsoft YaHei", sans-serif;
+    background: #ffffff;
+    color: var(--text);
+  }
+
+  /* 顶部黑色 NASA 栏 */
+  .topbar {
+    background: #000;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 18px 0;
+    position: relative;
+  }
+  .topbar img { height: 54px; display: block; }
+  .back-link {
+    position: absolute;
+    left: 18px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: #fff;
+    border: 1px solid #555;
+    padding: 8px 15px;
+    font-family: "JetBrains Mono", monospace;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-decoration: none;
+  }
+  .back-link:hover { border-color: var(--blue); color: var(--blue); }
+
+  /* 语言按钮条 */
+  .langbar {
+    max-width: 1280px;
+    margin: 0 auto;
+    padding: 10px 20px 0;
+    display: flex;
+    justify-content: flex-end;
+  }
+  .langbar a {
+    background: var(--blue-dark);
+    color: #fff;
+    font-size: 14px;
+    font-weight: 700;
+    padding: 7px 14px;
+    text-decoration: none;
+  }
+
+  /* 蓝色横幅 */
+  .banner {
+    max-width: 1280px;
+    margin: 12px auto 0;
+    background: var(--blue);
+    color: #fff;
+    font-size: 17px;
+    font-weight: 700;
+    text-align: center;
+    padding: 14px 20px;
+    letter-spacing: .5px;
+  }
+
+  /* Hero：大图 + 表单 */
+  .hero {
+    max-width: 1280px;
+    margin: 22px auto 0;
+    position: relative;
+    background: #05060a url("../assets/x59-hero.jpg") no-repeat center center;
+    background-size: cover;
+    min-height: 470px;
+    display: flex;
+    align-items: center;
+    padding: 30px 40px;
+  }
+  .form-card {
+    background: #fff;
+    border: 1px solid #9a9a9a;
+    width: 380px;
+    max-width: 100%;
+    padding: 22px 24px 18px;
+    position: relative;
+    z-index: 2;
+    box-shadow: 0 2px 8px rgba(0,0,0,.18);
+  }
+  .form-card h2 {
+    font-size: 15px;
+    font-weight: 700;
+    line-height: 1.65;
+    margin-bottom: 18px;
+  }
+  .form-card label.field {
+    display: block;
+    font-size: 14px;
+    font-weight: 700;
+    margin: 14px 0 5px;
+  }
+  .form-card label.field .req { color: #c00; }
+  .form-card input[type=text],
+  .form-card input[type=email] {
+    width: 100%;
+    border: 1px solid var(--border);
+    padding: 8px 10px;
+    font-size: 14px;
+    font-family: inherit;
+    outline: none;
+  }
+  .form-card input[type=text]:focus,
+  .form-card input[type=email]:focus { border-color: var(--blue-dark); }
+  .form-card .err {
+    color: #c00;
+    font-size: 12px;
+    min-height: 16px;
+    margin-top: 3px;
+  }
+  .guest {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 18px;
+    font-size: 13.5px;
+    font-weight: 700;
+  }
+  .guest input { width: 16px; height: 16px; }
+  .submit-row { margin-top: 16px; }
+  .submit-row button {
+    background: var(--gray-btn);
+    color: #fff;
+    border: none;
+    font-size: 15px;
+    font-weight: 700;
+    padding: 9px 26px;
+    cursor: pointer;
+    font-family: inherit;
+  }
+  .submit-row button.ready { background: var(--blue-dark); }
+  .submit-row button:disabled { cursor: not-allowed; }
+  .form-note {
+    font-size: 10.5px;
+    color: #666;
+    line-height: 1.6;
+    margin-top: 14px;
+  }
+  .form-note b { color: var(--red-orange); }
+
+  /* Hero 右侧标题 */
+  .hero-title {
+    position: absolute;
+    right: 56px;
+    top: 78px;
+    text-align: center;
+    z-index: 1;
+  }
+  .hero-title .syw {
+    color: #fff;
+    font-weight: 800;
+    font-size: 28px;
+    letter-spacing: 8px;
+    display: block;
+    text-shadow: 0 2px 10px rgba(0,0,0,.55);
+  }
+  .hero-title .model {
+    color: #fff;
+    font-weight: 800;
+    font-size: 104px;
+    line-height: 1;
+    letter-spacing: 4px;
+    display: block;
+    text-shadow: 0 2px 14px rgba(0,0,0,.55);
+  }
+
+  /* 登机牌区 */
+  .pass-section {
+    max-width: 1280px;
+    margin: 0 auto;
+    padding: 40px 20px 10px;
+    text-align: center;
+  }
+  .pass-section h2 {
+    font-size: 24px;
+    font-weight: 700;
+    margin-bottom: 24px;
+  }
+  #passCanvas {
+    width: 100%;
+    height: auto;
+    display: none;
+    border: 1px solid #e2e2e2;
+    box-shadow: 0 3px 14px rgba(0,0,0,.15);
+  }
+  #passCanvas.show { display: block; }
+  .pass-loading {
+    display: none;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--blue-dark);
+    margin-top: 6px;
+  }
+  .pass-loading.show { display: flex; }
+  .pass-loading .spin {
+    width: 16px;
+    height: 16px;
+    border: 3px solid #cfe3f7;
+    border-top-color: var(--blue-dark);
+    border-radius: 50%;
+    animation: spin .8s linear infinite;
+  }
+  @keyframes spin { to { transform: rotate(360deg); } }
+  .pass-actions {
+    display: none;
+    gap: 14px;
+    justify-content: center;
+    margin-top: 18px;
+    flex-wrap: wrap;
+  }
+  .pass-actions.show { display: flex; }
+  .pass-actions button, .pass-actions a {
+    font-family: inherit;
+    font-size: 15px;
+    font-weight: 700;
+    padding: 11px 26px;
+    cursor: pointer;
+    border: 1px solid var(--blue-dark);
+    text-decoration: none;
+    display: inline-block;
+  }
+  .pass-actions .dl { background: var(--blue-dark); color: #fff; }
+  .pass-actions .dl:hover { background: #155ac0; }
+  .pass-actions .official { background: #fff; color: var(--blue-dark); }
+  .pass-actions .official:hover { background: #eef5ff; }
+
+  /* 内容分区 */
+  .info-sec {
+    max-width: 980px;
+    margin: 46px auto 0;
+    padding: 0 20px;
+  }
+  .info-sec .sec-h {
+    text-align: center;
+    font-size: 22px;
+    font-weight: 700;
+    margin-bottom: 18px;
+  }
+  .info-sec p {
+    font-size: 15px;
+    line-height: 1.9;
+    color: #333;
+    text-align: justify;
+  }
+  .info-sec a { color: var(--blue-dark); word-break: break-all; }
+
+  /* 官方入口 */
+  .cta {
+    max-width: 1280px;
+    margin: 46px auto 0;
+    padding: 26px 30px;
+    background: #f2f7fd;
+    border: 1px solid #cfe3f7;
+    display: flex;
+    align-items: center;
+    gap: 22px;
+    flex-wrap: wrap;
+  }
+  .cta .txt { flex: 1; min-width: 300px; }
+  .cta strong { font-size: 17px; display: block; margin-bottom: 6px; }
+  .cta p { font-size: 14px; color: #555; line-height: 1.7; }
+  .cta p b { color: var(--red-orange); }
+  .cta a {
+    background: var(--blue-dark);
+    color: #fff;
+    font-size: 15px;
+    font-weight: 700;
+    padding: 13px 28px;
+    text-decoration: none;
+    white-space: nowrap;
+  }
+  .cta a:hover { background: #155ac0; }
+
+  /* 底部黑色声明栏（仿 NASA 官方页脚风格） */
+  footer.site-footer {
+    background: #000;
+    color: #b5b5b5;
+    margin-top: 40px;
+    width: 100%;
+  }
+  .site-footer .inner {
+    max-width: 1280px;
+    margin: 0 auto;
+    padding: 36px 20px 28px;
+    font-size: 13px;
+    line-height: 1.9;
+  }
+  .site-footer .flogo { height: 42px; display: block; margin-bottom: 18px; }
+  .site-footer .fmain { color: #cfcfcf; max-width: 880px; margin-bottom: 14px; }
+  .site-footer .flinks { display: flex; flex-wrap: wrap; gap: 4px 32px; margin-bottom: 16px; }
+  .site-footer a { color: #fff; text-decoration: underline; text-underline-offset: 3px; }
+  .site-footer a:hover { color: #1fabf8; }
+  .site-footer .fmeta {
+    border-top: 1px solid #333;
+    padding-top: 14px;
+    font-size: 12px;
+    color: #8a8a8a;
+  }
+
+  @media (max-width: 900px) {
+    .hero { flex-direction: column; align-items: stretch; padding: 24px 16px 260px; }
+    .form-card { width: 100%; }
+    .hero-title { top: auto; bottom: 54px; right: 20px; left: 20px; }
+    .hero-title .model { font-size: 58px; }
+    .hero-title .syw { font-size: 20px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- 顶部 NASA 黑条 -->
+<div class="topbar">
+  <a class="back-link" href="../">← 返回主页</a>
+  <img src="../assets/nasa-logo.svg" alt="NASA">
+</div>
+
+<div class="langbar">
+  <a href="https://www.nasa.gov/x59/" target="_blank" rel="noopener">官方原页</a>
+</div>
+
+<!-- 蓝色横幅 -->
+<div class="banner">输入名字，生成你的 X-59「安静超音速」登机牌！</div>
+
+<!-- Hero：SEND YOUR NAME WITH X-59 + 表单 -->
+<section class="hero">
+  <form class="form-card" id="nameForm" novalidate>
+    <h2>把你的名字写上登机牌！提交你的名字和邮箱，生成专属 X-59 登机牌！</h2>
+
+    <label class="field"><span class="req">*</span>名字</label>
+    <input type="text" id="firstName" maxlength="15" autocomplete="given-name">
+    <div class="err" id="errFirst"></div>
+
+    <label class="field"><span class="req">*</span>姓氏</label>
+    <input type="text" id="lastName" maxlength="15" autocomplete="family-name">
+    <div class="err" id="errLast"></div>
+
+    <label class="field"><span class="req">*</span>电子邮件地址</label>
+    <input type="email" id="email" maxlength="60" autocomplete="email">
+    <div class="err" id="errEmail"></div>
+
+    <label class="guest">
+      <input type="checkbox" id="guest">
+      加入 NASA 航空虚拟乘客名单，接收与 Quesst 任务相关的邮件！
+    </label>
+
+    <div class="submit-row">
+      <button type="submit" id="submitBtn">提交</button>
+    </div>
+
+    <p class="form-note">
+      <b>同人致敬作品，非 NASA 官方页面。</b>本表单只在你的浏览器本地生成登机牌，
+      不会向任何服务器发送姓名或邮箱。NASA 的「Aeronautics Flight Log」活动在官方页面进行，
+      可前往登记成为虚拟乘客。
+    </p>
+  </form>
+
+  <div class="hero-title">
+    <span class="syw">SEND YOUR NAME WITH</span>
+    <span class="model">X-59</span>
+  </div>
+</section>
+
+<!-- 登机牌 -->
+<section class="pass-section">
+  <h2 id="passHeading" style="display:none">你的安静超音速之旅从这里开始</h2>
+  <div class="pass-loading" id="passLoading"><span class="spin"></span>正在生成登机牌…</div>
+  <canvas id="passCanvas" width="2592" height="1001"></canvas>
+  <div class="pass-actions" id="passActions">
+    <button class="dl" id="dlBtn">下载登机牌 PNG</button>
+    <a class="official" href="https://www.nasa.gov/x59/" target="_blank" rel="noopener">前往 NASA 官方页面 →</a>
+  </div>
+</section>
+
+<!-- 内容分区 -->
+<section class="info-sec">
+  <div class="sec-h">X-59：让超音速飞行不再伴随音爆</div>
+  <p>X-59 是 NASA「Quesst」任务的核心——一架独一无二的实验机，用来验证超音速飞行时只产生轻柔的「砰」声、而不是响亮的音爆。它由洛克希德·马丁臭鼬工厂研制，2025 年完成首飞，2026 年 6 月首次突破音障，并在 12 月 15 日完成第 50 次飞行。接下来 NASA 将开展声学验证，测量它在地面听起来到底有多「安静」。</p>
+</section>
+
+<section class="info-sec">
+  <div class="sec-h">把你的名字写上登机牌</div>
+  <p>NASA 的「Aeronautics Flight Log」活动邀请所有人登记成为虚拟乘客：你的名字可以随超音速的 X-59 一起飞行，也可以登上 NASA 的其他飞机。注册后可以打印专属登机牌、把航班记进虚拟飞行日志，还能解锁活动、视频等更多内容。</p>
+</section>
+
+<!-- 官方入口 -->
+<div class="cta">
+  <div class="txt">
+    <strong>想真正参与？前往 NASA 官方 X-59 页面加入虚拟乘客名单</strong>
+    <p>NASA 的「Aeronautics Flight Log」活动面向所有人开放登记，登记后可生成官方登机牌并记录你的虚拟航班。本页面只是同人复刻的本地生成器，<b>不会向 NASA 提交任何信息</b>。</p>
+  </div>
+  <a href="https://www.nasa.gov/x59/" target="_blank" rel="noopener">前往 NASA 官方 →</a>
+</div>
+
+<footer class="site-footer">
+  <div class="inner">
+    <img class="flogo" src="../assets/nasa-logo.svg" alt="NASA">
+    <p class="fmain">本页面为非官方同人致敬作品，与 NASA / JPL 无关联，不会收集或上传任何个人信息。NASA、X-59、Quesst 标识及任务影像归美国国家航空航天局（NASA）所有（NASA 影像属公有领域）。</p>
+    <div class="flinks">
+      <span>官方页面：<a href="https://www.nasa.gov/x59/" target="_blank" rel="noopener">www.nasa.gov/x59/</a></span>
+      <span>关注作者：<a href="https://space.bilibili.com/3493133302106318/upload/video" target="_blank" rel="noopener">https://space.bilibili.com/3493133302106318/upload/video</a></span>
+    </div>
+    <div class="fmeta">最后更新时间：2027年1月2日</div>
+  </div>
+</footer>
+
+<script>
+(function () {
+  /* ---------- 画布常量（设计坐标 1296x500.5，导出 2x） ---------- */
+  var W = 1296, H = 500.5, S = 2;
+  var canvas = document.getElementById('passCanvas');
+  var ctx = canvas.getContext('2d');
+
+  var imgTpl = new Image();
+  imgTpl.src = '../assets/x59-pass-template.png';
+
+  function font(weight, size) {
+    return weight + ' ' + size + 'px Arial, Helvetica, sans-serif';
+  }
+
+  /* 在官方 PDF 表单字段矩形内写值：左对齐、垂直居中、超宽自动缩小字号。
+     矩形取自官方 PDF 的 AcroForm 字段 /Rect（页面 792x306pt），按 1296/792 换算到设计坐标 */
+  function drawField(text, x, top, bottom, maxW, size, bold) {
+    if (!text) return;
+    var weight = bold ? 'bold' : 'normal';
+    var fs = size;
+    ctx.font = font(weight, fs);
+    while (fs > 6 && ctx.measureText(text).width > maxW) {
+      fs -= 0.5;
+      ctx.font = font(weight, fs);
+    }
+    var baseY = (top + bottom) / 2 + fs * 0.36;   /* Arial 大写高度约 0.716em，据此垂直居中 */
+    ctx.fillStyle = '#111';
+    ctx.textAlign = 'left';
+    ctx.textBaseline = 'alphabetic';
+    ctx.fillText(text, x, baseY);
+  }
+
+  /* 由姓名生成固定的常旅客编号（同名同号） */
+  function flyerNo(first, last) {
+    var s = (first + ' ' + last).toLowerCase().trim(), h = 0;
+    for (var i = 0; i < s.length; i++) h = (h * 31 + s.charCodeAt(i)) >>> 0;
+    var num = String(h % 10000);
+    while (num.length < 4) num = '0' + num;
+    return 'X59-' + num;
+  }
+
+  function drawPass(first, last) {
+    ctx.setTransform(S, 0, 0, S, 0, 0);
+    ctx.clearRect(0, 0, W, H);
+    ctx.imageSmoothingEnabled = true;
+    ctx.imageSmoothingQuality = 'high';
+
+    /* 官方空白模板铺满（1296x500.5 与画布同比例） */
+    if (imgTpl.complete && imgTpl.naturalWidth) {
+      ctx.drawImage(imgTpl, 0, 0, W, H);
+    } else {
+      ctx.fillStyle = '#e8eef2';
+      ctx.fillRect(0, 0, W, H);
+    }
+
+    var name = [first, last].filter(Boolean).join(' ');
+    if (!name) return;
+
+    /* 各字段位置 = 官方 PDF AcroForm 字段矩形（左起 x / 上边 y / 下边 y / 可用宽度 / 字号） */
+    drawField(first, 407.7, 126.9, 176.7, 579.7, 52.4, true);                           /* FIRST NAME（Arial-Bold 32pt） */
+    drawField(last, 407.7, 197.8, 248.0, 339.3, 39.3, true);                            /* LAST NAME（Arial-Bold 24pt） */
+    drawField('EDWARDS AIR FORCE BASE, CA', 407.7, 276.3, 297.5, 346.4, 19.6, false);  /* FLIGHT LOCATION（Arial 12pt） */
+    drawField('9:00 AM PDT', 407.7, 337.6, 358.8, 153.2, 19.6, false);                  /* DEPARTURE TIME（Arial 12pt） */
+    drawField('1 HR 30 MIN', 695.1, 337.6, 358.8, 157.9, 19.6, false);                  /* FLIGHT DURATION（Arial 12pt） */
+    drawField('TBD 2027', 407.7, 425.9, 463.6, 223.9, 39.3, false);                     /* SCHEDULED FLIGHT（Arial 24pt） */
+    drawField(flyerNo(first, last), 1208.8, 441.3, 462.5, 75.4, 19.6, false);           /* FREQUENT FLYER NUMBER（Arial 12pt） */
+  }
+
+  /* ---------- 表单逻辑 ---------- */
+  var form = document.getElementById('nameForm');
+  var submitBtn = document.getElementById('submitBtn');
+  var fields = ['firstName', 'lastName', 'email'];
+
+  function validate(showAll) {
+    var ok = true;
+    var first = document.getElementById('firstName').value.trim();
+    var last = document.getElementById('lastName').value.trim();
+    var email = document.getElementById('email').value.trim();
+    function setErr(id, msg) {
+      document.getElementById(id).textContent = showAll ? msg : '';
+      if (msg) ok = false;
+    }
+    setErr('errFirst', first ? '' : '请输入名字');
+    setErr('errLast', last ? '' : '请输入姓氏');
+    setErr('errEmail', !email ? '请输入电子邮件地址' :
+      (/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) ? '' : '邮箱格式不正确'));
+    submitBtn.classList.toggle('ready', ok);
+    return ok;
+  }
+  fields.forEach(function (id) {
+    document.getElementById(id).addEventListener('input', function () { validate(false); });
+  });
+
+  function ensureReady(cb) {
+    if (imgTpl.complete) { cb(); return; }
+    var done = function () { cb(); };
+    imgTpl.addEventListener('load', done);
+    imgTpl.addEventListener('error', done);
+  }
+
+  var loadingEl = document.getElementById('passLoading');
+
+  function setLoading(on) {
+    loadingEl.classList.toggle('show', on);
+    submitBtn.disabled = on;
+    submitBtn.textContent = on ? '生成中…' : '提交';
+  }
+
+  function generate(first, last) {
+    setLoading(true);
+    loadingEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    ensureReady(function () {
+      drawPass(first, last);
+      canvas.classList.add('show');
+      document.getElementById('passActions').classList.add('show');
+      document.getElementById('passHeading').style.display = '';
+      setLoading(false);
+    });
+  }
+
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    if (!validate(true)) return;
+    generate(document.getElementById('firstName').value.trim(),
+             document.getElementById('lastName').value.trim());
+  });
+
+  document.getElementById('dlBtn').addEventListener('click', function () {
+    var name = (document.getElementById('firstName').value.trim() + '-' +
+                document.getElementById('lastName').value.trim()).replace(/[\\/:*?"<>|\s]+/g, '-') || 'passenger';
+    var a = document.createElement('a');
+    a.download = 'x59-boarding-pass-' + name + '.png';
+    a.href = canvas.toDataURL('image/png');
+    a.click();
+  });
+
+  /* ---------- ?name= 预填 ---------- */
+  var preset = new URLSearchParams(location.search).get('name');
+  if (preset) {
+    preset = preset.slice(0, 31);
+    var sp = preset.lastIndexOf(' ');
+    if (sp > 0) {
+      document.getElementById('firstName').value = preset.slice(0, sp);
+      document.getElementById('lastName').value = preset.slice(sp + 1);
+    } else {
+      document.getElementById('firstName').value = preset;
+    }
+    generate(document.getElementById('firstName').value.trim(),
+             document.getElementById('lastName').value.trim());
+  }
+})();
+</script>
+</body>
+</html>
