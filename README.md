@@ -25,8 +25,7 @@
 ├── assets/
 │   ├── pass-template.jpg               # Dragonfly 官方空白登机牌模板
 │   ├── artemis-pass-template.png       # Artemis II 官方空白登机牌模板
-│   ├── artemis-pass-sample.jpg         # Artemis II 登机牌样例（主页卡片缩略图）
-│   ├── artemis-hero.jpg                # Artemis 页 Hero 背景（Artemis I 夜间发射）
+│   ├── artemis-hero.jpg                # Artemis 页 Hero 背景（Artemis I 夜间发射），兼作主页卡片缩略图
 │   ├── hero-source.webp                # Dragonfly 页 Hero 区背景
 │   ├── titan-scene.jpg                 # 土卫六场景图
 │   ├── section2.jpg / section3.jpg / section4.jpg   # 内容分区配图
