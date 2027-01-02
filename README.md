@@ -32,10 +32,10 @@
 ├── send-your-name-with-x59/
 │   └── index.html                      # X-59 登机牌生成页
 ├── assets/
-│   ├── pass-template.webp              # Dragonfly 官方空白登机牌模板（WebP，约 437KB）
-│   ├── artemis-II-pass-template.webp   # Artemis II 官方空白登机牌模板（NASA 官方 PDF 渲染，2592×1071，WebP 约 319KB）
-│   ├── artemis-I-pass-template.webp    # Artemis I 官方空白登机牌模板（NASA 官方 PDF 渲染，2592×1071，WebP 约 262KB）
-│   ├── x59-pass-template.webp          # X-59 官方空白登机牌模板（NASA 官方 PDF 渲染，2593×1002，WebP 约 139KB）
+│   ├── pass-template.jpg               # Dragonfly 官方空白登机牌模板（原图，2.0MB）
+│   ├── artemis-II-pass-template.png    # Artemis II 官方空白登机牌模板（NASA 官方 PDF 渲染，2592×1071，原图 2.3MB）
+│   ├── artemis-I-pass-template.png     # Artemis I 官方空白登机牌模板（NASA 官方 PDF 渲染，2592×1071，原图 2.3MB）
+│   ├── x59-pass-template.png           # X-59 官方空白登机牌模板（NASA 官方 PDF 渲染，2593×1002，原图 781KB）
 │   ├── artemis-hero.jpg                # Artemis II 页 Hero 背景（Artemis I 夜间发射），兼作主页 Artemis II 卡片缩略图
 │   ├── artemis-I-hero.jpg              # Artemis I 页 Hero 背景（Artemis I 夜间发射近景），兼作主页 Artemis I 卡片缩略图
 │   ├── x59-hero.jpg                    # X-59 页 Hero 背景（X-59 在爱德华兹空军基地上空飞行），兼作主页 X-59 卡片缩略图
@@ -60,7 +60,7 @@
 - **高清导出**：按 2x 导出 PNG，文件名含姓名（Dragonfly 2400×1000 / Artemis I、II 2592×1071 / X-59 2592×1001）
 - **投稿计数动画**：横幅数字带缓动动画滚动到目标值
 - **打印出场动画**：登机牌生成时，画布用 `clip-path` 从左到右揭示（1s），模拟打印出票；支持 `prefers-reduced-motion` 自动关闭
-- **首次生成加速**：登机牌模板图全部改用 WebP（体积从 0.8–2.3MB 降到 0.14–0.44MB，缩小约 4–9 倍），并用 `preload` + `fetchpriority="high"` 提前下载；Google Fonts 改为异步加载不再阻塞脚本执行；画布字体最多等待 250ms（超时先用回退字体绘制，字体就绪后自动重绘）
+- **首次生成加速**：登机牌模板保持原始 PNG / JPG 原图（无损清晰度），用 `preload` + `fetchpriority="high"` 提前下载；Google Fonts 改为异步加载不再阻塞脚本执行；画布字体最多等待 250ms（超时先用回退字体绘制，字体就绪后自动重绘）
 - **登机牌翻面**：点击登机牌或「翻面看小知识」按钮 3D 翻转，背面展示该任务的 3 条小知识，可翻回正面；支持键盘 Enter / 空格
 - **倒计时组件**：Dragonfly 页横幅下方与主页顶部显示距离 NASA 官方登记截止（2027-01-15 美东时间，目标 `2027-01-16T04:59:59Z`）的天 / 时 / 分 / 秒倒计时，截止后自动切换为「已截止」
 - **主页新增**：作者 B 站视频嵌入（`https://www.bilibili.com/video/BV1pjmTzaERm`）、「关于项目 / 更新日志」区块、顶部锚点导航

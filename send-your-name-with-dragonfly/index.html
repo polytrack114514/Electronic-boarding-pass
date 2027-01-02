@@ -10,7 +10,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
 <!-- 提前下载模板图与画布字体，避免提交时才开始拉取 -->
-<link rel="preload" as="image" href="../assets/pass-template.webp" fetchpriority="high">
+<link rel="preload" as="image" href="../assets/pass-template.jpg" fetchpriority="high">
 <link rel="preload" as="font" type="font/woff2" href="../assets/Inter-SemiBold.woff2" crossorigin>
 <style>
   /* 画布用字体本地打包，不再依赖 Google Fonts */
@@ -727,7 +727,7 @@
   var ctx = canvas.getContext('2d');
 
   var imgTpl = new Image();
-  imgTpl.src = '../assets/pass-template.webp';
+  imgTpl.src = '../assets/pass-template.jpg';
 
   /* 预热：页面一加载就开始下载模板图并加载本地字体，
      最多等 250ms，超时先用回退字体画出来，字体到位后自动重绘 */
