@@ -30,7 +30,7 @@
     align-items: center;
     padding: 56px 20px 40px;
   }
-  header { text-align: center; margin-bottom: 44px; }
+  header { text-align: center; margin-bottom: 36px; }
   .badge {
     display: inline-block;
     font-family: "JetBrains Mono", monospace;
@@ -44,6 +44,49 @@
   h1 { font-size: 34px; font-weight: 800; letter-spacing: 2px; }
   h1 span { color: var(--accent); }
   .sub { color: var(--muted); font-size: 15px; margin-top: 10px; }
+
+  .topnav { display: flex; justify-content: center; flex-wrap: wrap; gap: 10px; margin-top: 18px; }
+  .topnav a {
+    font-family: "JetBrains Mono", monospace;
+    font-size: 12px;
+    letter-spacing: 1px;
+    color: var(--muted);
+    text-decoration: none;
+    border: 1px solid var(--line);
+    padding: 6px 12px;
+  }
+  .topnav a:hover { color: var(--accent); border-color: var(--accent); }
+
+  /* 关键日期倒计时 */
+  .cd-bar {
+    width: 100%;
+    max-width: 1040px;
+    margin: 0 auto 28px;
+    background: var(--panel);
+    border: 1px solid var(--line);
+    padding: 16px 22px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px 24px;
+    flex-wrap: wrap;
+  }
+  .cd-bar .cd-label { font-size: 14px; line-height: 1.6; }
+  .cd-bar .cd-label b { color: var(--accent); }
+  .cd-bar .cd-label small { display: block; color: var(--muted); font-size: 12px; margin-top: 2px; }
+  .cd-boxes { display: flex; gap: 8px; }
+  .cd-box { min-width: 62px; text-align: center; border: 1px solid var(--line); background: #0f0f12; padding: 8px 6px 6px; }
+  .cd-box .num {
+    display: block;
+    font-family: "JetBrains Mono", monospace;
+    font-size: 22px;
+    font-weight: 700;
+    color: var(--accent);
+    line-height: 1.1;
+  }
+  .cd-box .unit { display: block; font-size: 11px; color: var(--muted); margin-top: 3px; }
+  .cd-bar.done { opacity: .7; }
+  .cd-bar.done .cd-box .num { color: var(--muted); }
 
   .grid {
     display: grid;
@@ -99,6 +142,115 @@
   .card.soon .plus { font-size: 34px; color: var(--line); margin-bottom: 10px; }
   .card.soon .txt { font-size: 14px; letter-spacing: 1px; }
 
+  /* 通用区块 */
+  .sec { width: 100%; max-width: 1040px; margin-top: 56px; }
+  .sec-head {
+    display: flex;
+    align-items: baseline;
+    gap: 12px;
+    margin-bottom: 16px;
+    border-bottom: 1px solid var(--line);
+    padding-bottom: 10px;
+  }
+  .sec-head .k {
+    font-family: "JetBrains Mono", monospace;
+    font-size: 11px;
+    letter-spacing: 2px;
+    color: var(--accent);
+    white-space: nowrap;
+  }
+  .sec-head h2 { font-size: 22px; font-weight: 800; letter-spacing: 1px; }
+  .sec-head .more { margin-left: auto; font-size: 13px; color: var(--muted); text-decoration: none; white-space: nowrap; }
+  .sec-head .more:hover { color: var(--accent); }
+
+  /* B 站视频 */
+  .video-box {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    background: #000;
+    border: 1px solid var(--line);
+  }
+  .video-box iframe {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    border: 0;
+  }
+  .video-note { margin-top: 10px; font-size: 13px; color: var(--muted); line-height: 1.7; }
+  .video-note a { color: var(--accent); text-decoration: none; }
+  .video-note a:hover { text-decoration: underline; }
+
+  /* 关于项目 / 更新日志 */
+  .two-col {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr));
+    gap: 24px;
+    align-items: start;
+  }
+  .panel {
+    background: var(--panel);
+    border: 1px solid var(--line);
+    padding: 22px 24px 24px;
+  }
+  .panel h3 { font-size: 17px; font-weight: 700; margin-bottom: 12px; }
+  .panel p { font-size: 14px; color: var(--muted); line-height: 1.85; }
+  .panel p + p { margin-top: 8px; }
+  .panel a { color: var(--accent); text-decoration: none; }
+  .panel a:hover { text-decoration: underline; }
+  .features { list-style: none; margin-top: 14px; }
+  .features li {
+    font-size: 13.5px;
+    color: var(--muted);
+    line-height: 1.7;
+    padding-left: 16px;
+    position: relative;
+    margin-top: 6px;
+  }
+  .features li::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: .68em;
+    width: 6px;
+    height: 6px;
+    background: var(--accent);
+  }
+  .features li b { color: var(--text); font-weight: 600; }
+
+  .log { list-style: none; }
+  .log li {
+    display: grid;
+    grid-template-columns: 92px 1fr;
+    gap: 12px;
+    padding: 11px 0;
+    border-top: 1px solid var(--line);
+    font-size: 13.5px;
+    line-height: 1.7;
+    color: var(--muted);
+  }
+  .log li:first-child { border-top: none; padding-top: 0; }
+  .log .date {
+    font-family: "JetBrains Mono", monospace;
+    font-size: 12px;
+    color: var(--accent);
+    padding-top: 2px;
+    white-space: nowrap;
+  }
+  .log b { color: var(--text); font-weight: 600; }
+  .log .new {
+    display: inline-block;
+    font-family: "JetBrains Mono", monospace;
+    font-size: 10px;
+    letter-spacing: 1px;
+    color: #0b0b0d;
+    background: var(--accent);
+    padding: 1px 5px;
+    margin-right: 6px;
+    vertical-align: 1px;
+  }
+
   footer {
     margin-top: 56px;
     font-size: 12.5px;
@@ -112,15 +264,27 @@
   /* 手机端（<=600px）细节优化 */
   @media (max-width: 600px) {
     body { padding: 36px 14px 32px; }
-    header { margin-bottom: 28px; }
+    header { margin-bottom: 24px; }
     .badge { font-size: 11px; letter-spacing: 2px; padding: 4px 10px; margin-bottom: 14px; }
     h1 { font-size: 28px; }
     .sub { font-size: 13.5px; }
+    .topnav { gap: 8px; margin-top: 14px; }
+    .topnav a { font-size: 11px; padding: 5px 9px; }
+    .cd-bar { padding: 12px 12px; margin-bottom: 20px; gap: 10px; }
+    .cd-bar .cd-label { font-size: 13px; }
+    .cd-box { min-width: 52px; padding: 6px 4px 4px; }
+    .cd-box .num { font-size: 18px; }
     .grid { gap: 16px; }
     .card .body { padding: 16px 16px 18px; }
     .card h2 { font-size: 18px; }
     .card p { font-size: 13.5px; }
     .card.soon { min-height: 160px; }
+    .sec { margin-top: 36px; }
+    .sec-head { flex-wrap: wrap; gap: 6px 10px; }
+    .sec-head h2 { font-size: 18px; }
+    .sec-head .more { margin-left: 0; }
+    .panel { padding: 16px 16px 18px; }
+    .log li { grid-template-columns: 1fr; gap: 2px; }
     footer { margin-top: 36px; }
   }
 </style>
@@ -131,7 +295,27 @@
   <div class="badge">GITHUB PAGES · PROJECT HUB</div>
   <h1>项目<span>主页</span></h1>
   <p class="sub">这里集合了我做的趣味网页 · Fun web projects, one page each</p>
+  <nav class="topnav">
+    <a href="#video">作者视频</a>
+    <a href="#about">关于项目</a>
+    <a href="#changelog">更新日志</a>
+    <a href="https://github.com/polytrack114514/Electronic-boarding-pass" target="_blank" rel="noopener">GitHub</a>
+  </nav>
 </header>
+
+<!-- 关键日期倒计时 -->
+<div class="cd-bar" id="cdBar">
+  <div class="cd-label" id="cdLabel">
+    <b>关键日期：</b>距离 NASA Dragonfly 官方登记截止（2027 年 1 月 15 日）
+    <small>Artemis III（2027 年）与 X-59 声学验证：NASA 尚未公布具体日期</small>
+  </div>
+  <div class="cd-boxes" id="cdBoxes">
+    <div class="cd-box"><span class="num" id="cdD">--</span><span class="unit">天</span></div>
+    <div class="cd-box"><span class="num" id="cdH">--</span><span class="unit">时</span></div>
+    <div class="cd-box"><span class="num" id="cdM">--</span><span class="unit">分</span></div>
+    <div class="cd-box"><span class="num" id="cdS">--</span><span class="unit">秒</span></div>
+  </div>
+</div>
 
 <div class="grid">
   <a class="card" href="send-your-name-with-dragonfly/">
@@ -180,10 +364,95 @@
   </div>
 </div>
 
+<!-- 作者 B 站视频 -->
+<section class="sec" id="video">
+  <div class="sec-head">
+    <span class="k">BILIBILI · AUTHOR VIDEO</span>
+    <h2>作者 B 站视频</h2>
+    <a class="more" href="https://www.bilibili.com/video/BV1pjmTzaERm" target="_blank" rel="noopener">去 B 站观看 ↗</a>
+  </div>
+  <div class="video-box">
+    <iframe src="https://player.bilibili.com/player.html?bvid=BV1pjmTzaERm&amp;page=1&amp;high_quality=1&amp;danmaku=0"
+            title="作者 B 站视频 BV1pjmTzaERm"
+            scrolling="no" frameborder="0" allowfullscreen="true" loading="lazy"></iframe>
+  </div>
+  <p class="video-note">视频来自作者 B 站：<a href="https://www.bilibili.com/video/BV1pjmTzaERm" target="_blank" rel="noopener">https://www.bilibili.com/video/BV1pjmTzaERm</a>。如果嵌入播放器无法加载，可直接前往 B 站观看。</p>
+</section>
+
+<!-- 关于项目 / 更新日志 -->
+<section class="sec" id="about">
+  <div class="sec-head">
+    <span class="k">ABOUT · CHANGELOG</span>
+    <h2>关于项目 / 更新日志</h2>
+  </div>
+  <div class="two-col">
+    <div class="panel">
+      <h3>关于项目</h3>
+      <p>Electronic Boarding Pass 是一个纯前端的 NASA 登机牌同人复刻项目：输入名字，就能在浏览器本地生成 1:1 复刻官方模板的专属登机牌，并可下载 PNG。所有计算都在你的设备上完成，不会收集或上传姓名与邮箱。</p>
+      <p>本站与 NASA / JPL 无关联，NASA 标识及任务影像归 NASA 所有（NASA 影像属公有领域）。源码开放在 <a href="https://github.com/polytrack114514/Electronic-boarding-pass" target="_blank" rel="noopener">GitHub</a>。</p>
+      <ul class="features">
+        <li><b>4 个任务：</b>Dragonfly 蜻蜓号、Artemis I、Artemis II、X-59 安静超音速</li>
+        <li><b>打印出场动画：</b>登机牌生成后从左到右「打印」出来</li>
+        <li><b>翻面小知识：</b>点击登机牌翻到背面，看该任务的 3 个冷知识</li>
+        <li><b>7 种字体可选：</b>官方默认之外，还有楷体、宋体、黑体、手写体、复古衬线、等宽字体（官方版没有）</li>
+        <li><b>倒计时组件：</b>主页与 Dragonfly 页显示官方登记截止倒计时</li>
+        <li><b>X-59 自定义字段：</b>出发地、时间、时长、航班号、常旅客编号都能自己改</li>
+      </ul>
+    </div>
+
+    <div class="panel" id="changelog">
+      <h3>更新日志</h3>
+      <ul class="log">
+        <li>
+          <span class="date">2027-01-02</span>
+          <span><span class="new">NEW</span>登机牌「打印」出场动画、点击翻面看任务小知识、Dragonfly 官方截止倒计时、7 种登机牌字体可选；主页新增作者 B 站视频嵌入与「关于项目 / 更新日志」。</span>
+        </li>
+        <li>
+          <span class="date">2027-01-02</span>
+          <span>X-59 页面支持自定义字段并优化移动端布局；Artemis I / II 拆分为独立页面并采用官方 PDF 空白登机牌模板；新增站点图标。</span>
+        </li>
+        <li>
+          <span class="date">2027-01-01</span>
+          <span>Dragonfly 寄名页与项目主页上线，画布字体改为本地打包，页脚加入同人声明与更新日期。</span>
+        </li>
+      </ul>
+    </div>
+  </div>
+</section>
+
 <footer>
-  polytrack114514 · <a href="https://github.com/polytrack114514/Electronic-boarding-pass" target="_blank" rel="noopener">GitHub 仓库</a><br>
-  本站为同人致敬作品，与 NASA 无关联
+  polytrack114514 · <a href="https://github.com/polytrack114514/Electronic-boarding-pass" target="_blank" rel="noopener">GitHub 仓库</a> · <a href="https://space.bilibili.com/3493133302106318/upload/video" target="_blank" rel="noopener">B 站主页</a><br>
+  本站为同人致敬作品，与 NASA 无关联 · 最后更新：2027年1月2日
 </footer>
+
+<script>
+(function () {
+  /* ---------- 关键日期倒计时（Dragonfly 官方登记 2027-01-15 美东时间截止） ---------- */
+  var DEADLINE = Date.parse('2027-01-16T04:59:59Z');
+  var bar = document.getElementById('cdBar');
+  var labelEl = document.getElementById('cdLabel');
+  var boxesEl = document.getElementById('cdBoxes');
+  var d = document.getElementById('cdD'), h = document.getElementById('cdH'),
+      m = document.getElementById('cdM'), s = document.getElementById('cdS');
+  function pad(n) { return n < 10 ? '0' + n : '' + n; }
+  function update() {
+    var left = DEADLINE - Date.now();
+    if (left <= 0) {
+      bar.classList.add('done');
+      labelEl.innerHTML = '<b>关键日期：</b>Dragonfly 官方登记已截止<small>Artemis III（2027 年）与 X-59 声学验证：NASA 尚未公布具体日期</small>';
+      boxesEl.style.display = 'none';
+      return;
+    }
+    var sec = Math.floor(left / 1000);
+    d.textContent = Math.floor(sec / 86400);
+    h.textContent = pad(Math.floor(sec % 86400 / 3600));
+    m.textContent = pad(Math.floor(sec % 3600 / 60));
+    s.textContent = pad(sec % 60);
+    setTimeout(update, 1000);
+  }
+  update();
+})();
+</script>
 
 </body>
 </html>

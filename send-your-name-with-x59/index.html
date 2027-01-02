@@ -274,6 +274,97 @@
   .pass-actions .dl:hover { background: #155ac0; }
   .pass-actions .official { background: #fff; color: var(--blue-dark); }
   .pass-actions .official:hover { background: #eef5ff; }
+  .pass-actions .flip-btn { background: #fff; color: var(--blue-dark); }
+  .pass-actions .flip-btn:hover { background: #eef5ff; }
+
+  /* 字体选择（官方版没有） */
+  .font-row { margin-top: 16px; }
+  .font-row label.field { display: block; font-size: 13px; font-weight: 700; margin: 0 0 5px; }
+  .font-row .tag-new {
+    display: inline-block;
+    margin-left: 6px;
+    padding: 1px 6px;
+    background: var(--red-orange);
+    color: #fff;
+    font-size: 11px;
+    font-weight: 700;
+    vertical-align: 1px;
+  }
+  .font-row select {
+    width: 100%;
+    border: 1px solid var(--border);
+    background: #fff;
+    padding: 8px 10px;
+    font-size: 14px;
+    font-family: inherit;
+    color: var(--text);
+    outline: none;
+  }
+  .font-row select:focus { border-color: var(--blue-dark); }
+  .font-row .font-note { font-size: 11px; color: #777; margin-top: 5px; line-height: 1.5; }
+
+  /* 登机牌翻面 */
+  .flip-wrap {
+    display: none;
+    perspective: 1800px;
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .flip-wrap.show { display: block; }
+  .flip-inner {
+    position: relative;
+    transform-style: preserve-3d;
+    -webkit-transform-style: preserve-3d;
+    transition: transform .7s cubic-bezier(.4, .1, .2, 1);
+  }
+  .flip-wrap.flipped .flip-inner { transform: rotateY(180deg); }
+  .flip-front, .flip-back {
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
+  }
+  .flip-front { position: relative; z-index: 1; }
+  .flip-back {
+    position: absolute;
+    inset: 0;
+    transform: rotateY(180deg);
+    background: #0b1220;
+    border: 1px solid var(--blue-dark);
+    color: #eaf2ff;
+    overflow: hidden;
+  }
+  .fb-inner {
+    height: 100%;
+    overflow: auto;
+    padding: clamp(16px, 3vw, 36px) clamp(18px, 4vw, 52px);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    text-align: left;
+  }
+  .fb-tag {
+    font-family: "JetBrains Mono", monospace;
+    font-size: 11px;
+    letter-spacing: 2px;
+    color: var(--blue);
+    margin-bottom: 8px;
+  }
+  .fb-inner h3 { font-size: clamp(17px, 2vw, 26px); font-weight: 800; margin-bottom: 10px; line-height: 1.35; }
+  .fb-inner ul { margin: 2px 0 8px 18px; padding: 0; }
+  .fb-inner li { font-size: clamp(12.5px, 1.25vw, 15.5px); line-height: 1.8; color: #c6d4e8; margin-bottom: 4px; }
+  .fb-inner b { color: #fff; }
+  .fb-hint { font-size: 11.5px; color: #7f93b0; margin-top: 4px; letter-spacing: 1px; }
+
+  /* 打印出场动画：从左到右「打印」出登机牌 */
+  #passCanvas.printing { animation: printReveal 1.5s cubic-bezier(.22, .61, .36, 1) both; }
+  @keyframes printReveal {
+    from { clip-path: inset(0 100% 0 0); }
+    to { clip-path: inset(0 0 0 0); }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    #passCanvas.printing { animation: none; }
+    .flip-inner { transition: none; }
+  }
 
   /* 内容分区 */
   .info-sec {
@@ -377,7 +468,8 @@
     .hero-title .syw { font-size: 15px; letter-spacing: 4px; }
     .pass-section { padding: 28px 12px 6px; }
     .pass-section h2 { font-size: 19px; margin-bottom: 16px; }
-    #passCanvas { min-width: 720px; }   /* 手机上可左右滑动查看登机牌细节 */
+    .flip-wrap { min-width: 720px; }   /* 手机上可左右滑动查看登机牌细节 */
+    #passCanvas { min-width: 720px; }
     .pass-actions { gap: 10px; }
     .pass-actions button, .pass-actions a { flex: 1 1 100%; padding: 12px 16px; }
     .info-sec { margin-top: 34px; padding: 0 14px; }
@@ -428,6 +520,20 @@
       加入 NASA 航空虚拟乘客名单，接收与 Quesst 任务相关的邮件！
     </label>
 
+    <div class="font-row">
+      <label class="field" for="fontSel">登机牌字体<span class="tag-new">官方没有</span></label>
+      <select id="fontSel">
+        <option value="official">官方默认（Arial）</option>
+        <option value="kai">楷体 KaiTi · 中文书法感</option>
+        <option value="song">宋体 SimSun · 报纸印刷感</option>
+        <option value="hei">黑体 SimHei · 现代粗黑</option>
+        <option value="script">手写体 Segoe Script · 签名感</option>
+        <option value="serif">复古衬线 Georgia · 老机票感</option>
+        <option value="mono">等宽 Consolas · 机票打印体</option>
+      </select>
+      <div class="font-note">生成后可随时切换字体，登机牌会自动重绘（使用你设备上的系统字体）。</div>
+    </div>
+
     <details class="custom-fields">
       <summary>自定义登机牌字段（可选，留空用默认值）</summary>
 
@@ -468,10 +574,29 @@
 <section class="pass-section">
   <h2 id="passHeading" style="display:none">你的安静超音速之旅从这里开始</h2>
   <div class="pass-loading" id="passLoading"><span class="spin"></span>正在生成登机牌…</div>
-  <div class="pass-wrap"><canvas id="passCanvas" width="2592" height="1001"></canvas></div>
+  <div class="pass-wrap">
+    <div class="flip-wrap" id="flipWrap" role="button" tabindex="0" aria-label="点击翻面查看任务小知识">
+      <div class="flip-inner">
+        <div class="flip-front"><canvas id="passCanvas" width="2592" height="1001"></canvas></div>
+        <div class="flip-back">
+          <div class="fb-inner">
+            <div class="fb-tag">X-59 · QUESST NOTES</div>
+            <h3>关于 X-59，你可能不知道的 3 件事</h3>
+            <ul>
+              <li><b>不是普通超音速：</b>X-59 的设计目标是把音爆削弱成轻柔的「砰」声，让陆地上空的超音速飞行成为可能。</li>
+              <li><b>超长机头：</b>它拥有细长的机头，用来分散激波，使音爆不会集中成一声巨响。</li>
+              <li><b>时间线：</b>2025 年完成首飞，2026 年 6 月首次突破音障、12 月 15 日完成第 50 次飞行，接下来将开展声学验证。</li>
+            </ul>
+            <div class="fb-hint">点击任意位置翻回正面 · CLICK TO FLIP BACK</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
   <div class="swipe-hint" id="swipeHint">← 左右滑动查看完整登机牌 →</div>
   <div class="pass-actions" id="passActions">
     <button class="dl" id="dlBtn">下载登机牌 PNG</button>
+    <button type="button" class="flip-btn" id="flipBtn">翻面看小知识</button>
     <a class="official" href="https://www.nasa.gov/x59/" target="_blank" rel="noopener">前往 NASA 官方页面 →</a>
   </div>
 </section>
@@ -518,8 +643,20 @@
   var imgTpl = new Image();
   imgTpl.src = '../assets/x59-pass-template.png';
 
+  /* 字体选择：官方默认之外的字体使用设备系统字体（官方版没有） */
+  var FONT_STACKS = {
+    kai: '"KaiTi", "STKaiti", "Kaiti SC", "Microsoft YaHei", serif',
+    song: '"SimSun", "Songti SC", "NSimSun", serif',
+    hei: '"SimHei", "Heiti SC", "Microsoft YaHei", sans-serif',
+    script: '"Segoe Script", "Bradley Hand", "Comic Sans MS", cursive',
+    serif: 'Georgia, "Times New Roman", serif',
+    mono: 'Consolas, "Courier New", monospace'
+  };
+  var fontKey = 'official';
+
   function font(weight, size) {
-    return weight + ' ' + size + 'px Arial, Helvetica, sans-serif';
+    var stack = FONT_STACKS[fontKey] || 'Arial, Helvetica, sans-serif';
+    return weight + ' ' + size + 'px ' + stack;
   }
 
   /* 在官方 PDF 表单字段矩形内写值：左对齐、垂直居中、超宽自动缩小字号。
@@ -638,17 +775,23 @@
   }
 
   function generate(first, last) {
+    lastPass = { first: first, last: last };
     setLoading(true);
     loadingEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
     ensureReady(function () {
       drawPass(first, last, readCustom());
+      flipWrap.classList.add('show');
+      setFlip(false);
       canvas.classList.add('show');
+      playPrint();
       document.getElementById('swipeHint').classList.add('show');
       document.getElementById('passActions').classList.add('show');
       document.getElementById('passHeading').style.display = '';
       setLoading(false);
     });
   }
+
+  var lastPass = null;
 
   form.addEventListener('submit', function (e) {
     e.preventDefault();
@@ -664,6 +807,37 @@
     a.download = 'x59-boarding-pass-' + name + '.png';
     a.href = canvas.toDataURL('image/png');
     a.click();
+  });
+
+  /* ---------- 翻面看任务小知识 ---------- */
+  var flipWrap = document.getElementById('flipWrap');
+  var flipBtn = document.getElementById('flipBtn');
+  function setFlip(on) {
+    flipWrap.classList.toggle('flipped', on);
+    flipBtn.textContent = on ? '翻回正面' : '翻面看小知识';
+  }
+  function toggleFlip() { setFlip(!flipWrap.classList.contains('flipped')); }
+  flipWrap.addEventListener('click', toggleFlip);
+  flipWrap.addEventListener('keydown', function (e) {
+    if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); toggleFlip(); }
+  });
+  flipBtn.addEventListener('click', toggleFlip);
+
+  /* ---------- 打印出场动画（每次生成/换字体时重播） ---------- */
+  function playPrint() {
+    canvas.classList.remove('printing');
+    void canvas.offsetWidth;
+    canvas.classList.add('printing');
+  }
+
+  /* ---------- 切换字体：自动重绘并重播打印动画 ---------- */
+  var fontSel = document.getElementById('fontSel');
+  fontSel.addEventListener('change', function () {
+    fontKey = fontSel.value;
+    if (lastPass && canvas.classList.contains('show')) {
+      drawPass(lastPass.first, lastPass.last, readCustom());
+      playPrint();
+    }
   });
 
   /* ---------- ?name= 预填 ---------- */
