@@ -284,32 +284,6 @@
   .pass-actions .flip-btn { background: #fff; color: var(--blue-dark); }
   .pass-actions .flip-btn:hover { background: #eef5ff; }
 
-  /* 字体选择（官方版没有） */
-  .font-row { margin-top: 16px; }
-  .font-row label.field { display: block; font-size: 13px; font-weight: 700; margin: 0 0 5px; }
-  .font-row .tag-new {
-    display: inline-block;
-    margin-left: 6px;
-    padding: 1px 6px;
-    background: var(--red-orange);
-    color: #fff;
-    font-size: 11px;
-    font-weight: 700;
-    vertical-align: 1px;
-  }
-  .font-row select {
-    width: 100%;
-    border: 1px solid var(--border);
-    background: #fff;
-    padding: 8px 10px;
-    font-size: 14px;
-    font-family: inherit;
-    color: var(--text);
-    outline: none;
-  }
-  .font-row select:focus { border-color: var(--blue-dark); }
-  .font-row .font-note { font-size: 11px; color: #777; margin-top: 5px; line-height: 1.5; }
-
   /* 登机牌翻面 */
   .flip-wrap {
     display: none;
@@ -599,20 +573,6 @@
       加入本使命的虚拟嘉宾计划，接收与使命相关的邮件！
     </label>
 
-    <div class="font-row">
-      <label class="field" for="fontSel">登机牌字体<span class="tag-new">官方没有</span></label>
-      <select id="fontSel">
-        <option value="official">官方默认（Inter）</option>
-        <option value="kai">楷体 KaiTi · 中文书法感</option>
-        <option value="song">宋体 SimSun · 报纸印刷感</option>
-        <option value="hei">黑体 SimHei · 现代粗黑</option>
-        <option value="script">手写体 Segoe Script · 签名感</option>
-        <option value="serif">复古衬线 Georgia · 老机票感</option>
-        <option value="mono">等宽 Consolas · 机票打印体</option>
-      </select>
-      <div class="font-note">生成后可随时切换字体，登机牌会自动重绘（使用你设备上的系统字体）。</div>
-    </div>
-
     <div class="submit-row">
       <button type="submit" id="submitBtn">提交</button>
     </div>
@@ -779,20 +739,8 @@
     : Promise.resolve();
   var fontReady = withTimeout(fontLoad, 600);
 
-  /* 字体选择：官方默认之外的字体使用设备系统字体（官方版没有） */
-  var FONT_STACKS = {
-    kai: '"KaiTi", "STKaiti", "Kaiti SC", "Microsoft YaHei", serif',
-    song: '"SimSun", "Songti SC", "NSimSun", serif',
-    hei: '"SimHei", "Heiti SC", "Microsoft YaHei", sans-serif',
-    script: '"Segoe Script", "Bradley Hand", "Comic Sans MS", cursive',
-    serif: 'Georgia, "Times New Roman", serif',
-    mono: 'Consolas, "Courier New", monospace'
-  };
-  var fontKey = 'official';
-
   function font(weight, size) {
-    var stack = FONT_STACKS[fontKey] || '"Inter Pass", "Inter", "Segoe UI", sans-serif';
-    return weight + ' ' + size + 'px ' + stack;
+    return weight + ' ' + size + 'px "Inter Pass", "Inter", "Segoe UI", sans-serif';
   }
 
   function drawPass(first, last) {
@@ -937,22 +885,12 @@
   });
   flipBtn.addEventListener('click', toggleFlip);
 
-  /* ---------- 打印出场动画（每次生成/换字体时重播） ---------- */
+  /* ---------- 打印出场动画（每次生成时重播） ---------- */
   function playPrint() {
     canvas.classList.remove('printing');
     void canvas.offsetWidth;
     canvas.classList.add('printing');
   }
-
-  /* ---------- 切换字体：自动重绘并重播打印动画 ---------- */
-  var fontSel = document.getElementById('fontSel');
-  fontSel.addEventListener('change', function () {
-    fontKey = fontSel.value;
-    if (lastPass && canvas.classList.contains('show')) {
-      drawPass(lastPass.first, lastPass.last);
-      playPrint();
-    }
-  });
 
   /* ---------- 官方截止倒计时（2027-01-15 美东时间截止） ---------- */
   (function () {

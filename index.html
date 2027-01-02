@@ -307,7 +307,6 @@
 <div class="cd-bar" id="cdBar">
   <div class="cd-label" id="cdLabel">
     <b>关键日期：</b>距离 NASA Dragonfly 官方登记截止（2027 年 1 月 15 日）
-    <small>Artemis III（2027 年）与 X-59 声学验证：NASA 尚未公布具体日期</small>
   </div>
   <div class="cd-boxes" id="cdBoxes">
     <div class="cd-box"><span class="num" id="cdD">--</span><span class="unit">天</span></div>
@@ -394,7 +393,6 @@
         <li><b>4 个任务：</b>Dragonfly 蜻蜓号、Artemis I、Artemis II、X-59 安静超音速</li>
         <li><b>打印出场动画：</b>登机牌生成后从左到右「打印」出来</li>
         <li><b>翻面小知识：</b>点击登机牌翻到背面，看该任务的 3 个冷知识</li>
-        <li><b>7 种字体可选：</b>官方默认之外，还有楷体、宋体、黑体、手写体、复古衬线、等宽字体（官方版没有）</li>
         <li><b>倒计时组件：</b>主页与 Dragonfly 页显示官方登记截止倒计时</li>
         <li><b>X-59 自定义字段：</b>出发地、时间、时长、航班号、常旅客编号都能自己改</li>
       </ul>
@@ -405,7 +403,7 @@
       <ul class="log">
         <li>
           <span class="date">2027-01-02</span>
-          <span><span class="new">NEW</span>登机牌「打印」出场动画、点击翻面看任务小知识、Dragonfly 官方截止倒计时、7 种登机牌字体可选；主页新增作者 B 站视频嵌入与「关于项目 / 更新日志」。</span>
+          <span><span class="new">NEW</span>登机牌「打印」出场动画、点击翻面看任务小知识、Dragonfly 官方截止倒计时；主页新增作者 B 站视频嵌入与「关于项目 / 更新日志」。</span>
         </li>
         <li>
           <span class="date">2027-01-02</span>
@@ -439,7 +437,7 @@
     var left = DEADLINE - Date.now();
     if (left <= 0) {
       bar.classList.add('done');
-      labelEl.innerHTML = '<b>关键日期：</b>Dragonfly 官方登记已截止<small>Artemis III（2027 年）与 X-59 声学验证：NASA 尚未公布具体日期</small>';
+      labelEl.innerHTML = '<b>关键日期：</b>Dragonfly 官方登记已截止';
       boxesEl.style.display = 'none';
       return;
     }
